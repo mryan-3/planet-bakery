@@ -1,1 +1,111 @@
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
+
+@font-face { font-family: "Bagel Fat One"; src: url("/fonts/bagel-fat-one-latin.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Bagel Fat One"; src: url("/fonts/bagel-fat-one-latin-ext.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk-latin-ext.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+
+:root { --s: 1; --strip: 104px; --planet-size: 196px; --copy-x: 230px; --title-y: 104px; }
+
+[data-look="table"] { --ground: #6ea6ee; --ink: #12296b; --title: #12296b; }
+[data-look="venus"] { --ground: #ffae33; --ink: #4a1d06; --title: #9c2f00; }
+[data-look="earth"] { --ground: #ffc93c; --ink: #12296b; --title: #1446b8; }
+[data-look="mars"] { --ground: #ffbda6; --ink: #4a1010; --title: #b01e1e; }
+[data-look="jupiter"] { --ground: #f9cfc4; --ink: #3f1712; --title: #9e1220; }
+[data-look="saturn"] { --ground: #a3d0f7; --ink: #430b36; --title: #7a1262; }
+
+@theme inline {
+  --breakpoint-wide: 70rem;
+  --font-display: "Bagel Fat One", system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-title: var(--title);
+
+  --color-ring-mercury: #ff8f2b;
+  --color-ring-venus: #ffae33;
+  --color-ring-earth: #ffc93c;
+  --color-ring-mars: #ffbda6;
+  --color-ring-jupiter: #f9cfc4;
+  --color-ring-saturn: #a3d0f7;
+  --color-ring-uranus: #7db6f2;
+  --color-ring-neptune: #6ea6ee;
+
+  --color-chocolate: #3b1d12;
+  --color-vanilla: #f3d28c;
+  --color-caramel-sponge: #e0a45a;
+  --color-caramel: #d97a12;
+  --color-toffee: #7e2f10;
+  --color-ginger: #e3a652;
+  --color-lime: #b9cc45;
+  --color-burnt-sugar: #5e2408;
+  --color-red-velvet: #b52420;
+  --color-molten-chocolate: #4a2113;
+  --color-cherry: #d41e19;
+  --color-buttercream: #f6c78f;
+  --color-mocha: #c3935f;
+  --color-chocolate-sponge: #4b2716;
+  --color-cherry-jam: #a80f1f;
+  --color-white-truffle: #ebd3b0;
+  --color-vanilla-airy: #f7e7b4;
+  --color-blackcurrant: #6e1158;
+  --color-praline: #7b4420;
+
+  --radius-box: 1.75rem;
+  --radius-tile: 0.75rem;
+
+  --text-planet: var(--planet-size);
+  --text-hero: max(2.625rem, calc(92px * var(--s)));
+  --text-heading: max(3rem, calc(104px * var(--s)));
+  --text-layer: max(2.75rem, calc(84px * var(--s)));
+  --text-layer-long: max(2.75rem, calc(66px * var(--s)));
+  --text-lead: max(1.125rem, calc(22px * var(--s)));
+  --text-note: 1rem;
+  --text-flag: 1.375rem;
+
+  --spacing-strip: var(--strip);
+  --spacing-copy-x: var(--copy-x);
+  --spacing-title-y: var(--title-y);
+  --spacing-copy-y: calc(var(--title-y) + 248px * var(--s));
+  --spacing-hero-y: calc(96px * var(--s));
+  --spacing-tray-edge: calc(28px * var(--s));
+  --spacing-gutter: max(1.25rem, calc(64px * var(--s)));
+  --spacing-copy: max(18.5rem, calc(352px * var(--s)));
+  --spacing-panel: calc(560px * var(--s));
+  --spacing-words: min(27rem, calc(440px * var(--s)));
+  --spacing-tray: calc(776px * var(--s));
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-travel: cubic-bezier(0.65, 0, 0.15, 1);
+  --ease-lid: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-rise: rise 500ms var(--ease-out) backwards;
+  --animate-settle: settle 420ms var(--ease-out) backwards;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes settle { from { opacity: 0; transform: translateY(-18px) scale(0.94) rotate(-5deg); } }
+@keyframes fade { from { opacity: 0; } }
+
+@layer base {
+  body { background: #6ea6ee; font-family: var(--font-sans); font-weight: 500; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  h1:focus { outline: none; }
+  .font-display { font-variant-ligatures: none; }
+}
+
+@utility travel {
+  transition: transform 950ms var(--ease-travel), opacity 350ms ease, visibility 0s;
+  @media (prefers-reduced-motion: reduce) { transition: opacity 200ms ease; }
+}
+@utility pressable {
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+  &:active { transform: scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --animate-rise: fade 200ms ease backwards; --animate-settle: fade 200ms ease backwards; }
+  .animate-rise, .animate-settle { animation-name: fade; }
+}

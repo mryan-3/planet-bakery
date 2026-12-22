@@ -63,7 +63,7 @@ Out path(V o,V d,Rng&g){Out R;V T(1),L;int med=-1;bool spec=true;float lastPdf=0
     if(b>3){float m=std::min(.96f,maxc(T));if(g.f()>m)break;T=T/m;}}
   R.c=L;return R;}
 V tone(V c){float x=std::min(c.x,std::min(c.y,c.z)),o=x<.08f?x-6.25f*x*x:.04f;c=c-V(o);float p=maxc(c);const float s=.76f,ds=.15f;if(p<s)return c;float d=1-s,np=1-d*d/(p+d-s);c=c*(np/p);float g=1-1/(ds*(p-np)+1);return mix(c,V(np),g);} // Khronos neutral
-int main(int ac,char**av){const char*out=ac>1?av[1]:"o.pam";int W=ac>2?atoi(av[2]):480,N=ac>3?atoi(av[3]):32;float h=ac>4?atof(av[4]):.012f;onlySlice=ac>5;int H=W*10/11;if(!onlySlice)W=W*cfg::HW/1.70f;
+int main(int ac,char**av){const char*out=ac>1?av[1]:"o.pam";int W=ac>2?atoi(av[2]):480,N=ac>3?atoi(av[3]):32;float h=ac>4?atof(av[4]):.012f;std::string shot=ac>5?av[5]:"";onlySlice=shot=="slice";bool close=shot=="close";int H=W*10/11;if(!onlySlice&&!close)W=W*cfg::HW/1.70f;
   auto t0=std::chrono::steady_clock::now();auto say=[&](const char*s){fprintf(stderr,"[%5.1fs] %s\n",std::chrono::duration<float>(std::chrono::steady_clock::now()-t0).count(),s);};
   load();setup();envInit();say("recipe ready");
 #ifdef SUN
@@ -79,7 +79,7 @@ int main(int ac,char**av){const char*out=ac>1?av[1]:"o.pam";int W=ac>2?atoi(av[2
 #endif
   buildBVH();fprintf(stderr,"%zu triangles\n",tris.size());say("meshed");
   std::vector<float> C(W*H*3),A(W*H*3),NN(W*H*3),al(W*H),O(W*H*3);
-  V at=onlySlice?V(1.54f,.68f,.2f):cfg::AT,cam=at+norm(cfg::HW<1.2f?V(0,0,1):V(-.06f,.36f,1))*9.f;V f=norm(at-cam),r=norm(cross(f,V(0,1,0))),u=cross(r,f);{float t=cfg::TILT*PI/180;V a=r*cosf(t)-u*sinf(t);u=r*sinf(t)+u*cosf(t);r=a;}float hw=onlySlice?.92f:cfg::HW;
+  V at=onlySlice?V(1.54f,.68f,.2f):close?V(.42f,.24f,0):cfg::AT,cam=at+norm(cfg::HW<1.2f?V(0,0,1):V(-.06f,.36f,1))*9.f;V f=norm(at-cam),r=norm(cross(f,V(0,1,0))),u=cross(r,f);{float t=cfg::TILT*PI/180;V a=r*cosf(t)-u*sinf(t);u=r*sinf(t)+u*cosf(t);r=a;}float hw=onlySlice?.92f:close?.88f:cfg::HW;
   parallel(H,[&](int y){for(int x=0;x<W;x++){V c,a,n;float q=0;Rng g(uint64_t(y)*W+x+1);for(int s=0;s<N;s++){float X=((x+g.f())/W*2-1)*hw,Y=-((y+g.f())/H*2-1)*hw*H/W;V foc=at+r*X+u*Y-f*.75f*1.f;foc=cam+norm(at+r*X+u*Y-cam)*(8.35f);float lr=.045f*sqrtf(g.f()),lp=2*PI*g.f();V o=cam+r*(lr*cosf(lp))+u*(lr*sinf(lp));Out e=path(o,norm(foc-o),g);
       if(!(e.c.x+e.c.y+e.c.z<1e9f))continue;c=c+e.c;a=a+e.alb;n=n+e.nor;q+=e.a;}int i=y*W+x;c=c/N;a=a/N;n=n/N;al[i]=q/N;memcpy(&C[i*3],&c,12);memcpy(&A[i*3],&a,12);memcpy(&NN[i*3],&n,12);}});say("rendered");
   OD dv=oidnNewDevice(1);oidnCommitDevice(dv);OF_ fl=oidnNewFilter(dv,"RT");oidnSetSharedFilterImage(fl,"color",C.data(),3,W,H,0,0,0);oidnSetSharedFilterImage(fl,"albedo",A.data(),3,W,H,0,0,0);oidnSetSharedFilterImage(fl,"normal",NN.data(),3,W,H,0,0,0);oidnSetSharedFilterImage(fl,"output",O.data(),3,W,H,0,0,0);oidnSetFilterBool(fl,"hdr",true);oidnCommitFilter(fl);oidnExecuteFilter(fl);const char*er;if(oidnGetDeviceError(dv,&er)){fprintf(stderr,"denoise failed: %s\n",er);return 1;}
