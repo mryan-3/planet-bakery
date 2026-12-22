@@ -5,10 +5,7 @@ namespace cfg{const float CORE=613.f/3390,OUTER=1650.f/3390,UPPER=.78f; // solid
   const float LON=-42;const V AT(.50f,.30f,0);const float HW=1.70f,TILT=0;const V TOFFEE_AT(.13f,.10f,.14f);
   const float DRIPS[][3]={{-8,.46f,.040f},{1,.20f,.027f},{9,.30f,.030f},{24,.66f,.048f},{31,.17f,.024f},{47,.38f,.037f},{54,.24f,.028f},{70,.52f,.040f}};}
 inline void load(){}
-inline float craters(V n,float cell,float fill,float depth){V q=n/cell;int X=floorf(q.x),Y=floorf(q.y),Z=floorf(q.z);float o=0;
-  for(int i=-1;i<2;i++)for(int j=-1;j<2;j++)for(int k=-1;k<2;k++){uint32_t h=hash3(X+i+50,Y+j,Z+k);if(h01(h)>fill)continue;Rng r(h);V c=V(X+i+r.f(),Y+j+r.f(),Z+k+r.f())*cell;if(fabsf(len(c)-1)>cell*.4f)continue;
-    float R=cell*r.r(.18f,.46f),d=len(n-norm(c))/R;if(d>1.7f)continue;float f=R/(cell*.46f);o+=depth*f*(-(d<1?1-d*d*d*d:0)+.55f*expf(-powf((d-1.05f)/.17f,2)));}
-  return o;}
+#include "craters.h"
 struct Mars{float lat,lon,canyon,ice,volc;};
 inline Mars where(V n){Mars m;m.lat=asinf(clampf(n.y,-1,1))*57.3f;m.lon=remainderf(atan2f(n.x,n.z)*57.3f+cfg::LON,360);
   float mid=-6.5f-(m.lon+95)*.14f+1.6f*noise(n*9),wide=3.1f*sstep(-101,-84,m.lon)*sstep(-42,-62,m.lon)*(1+.45f*noise(n*22));m.canyon=wide>.05f?sstep(1.15f,.55f,fabsf(m.lat-mid)/wide):0; // Valles Marineris
