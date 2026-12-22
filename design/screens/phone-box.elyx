@@ -79,7 +79,7 @@ export phoneBoxScreen = frame {
 
   done = frame : buttons.button {
     left: 20px,
-    top: 589px,
+    top: 683px,
     width: 158px,
     height: 56px,
 
@@ -91,7 +91,7 @@ export phoneBoxScreen = frame {
 
   honest = text {
     left: 20px,
-    top: 669px,
+    top: 763px,
     width: 350px,
     fill: colors.earth.ink,
     contents: "This is a pretend bakery. Nothing is for sale, sadly.",

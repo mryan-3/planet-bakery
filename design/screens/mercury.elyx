@@ -1,0 +1,253 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/button.elyx" as buttons
+import "components/segment.elyx" as segments
+import "components/flag.elyx" as flags
+import "resources/assets/planets/sun.png" as sunCake
+import "resources/assets/planets/mercury.png" as mercuryCake
+import "resources/assets/planets/venus.png" as venusCake
+import "resources/assets/art/ring-mercury.svg" as ringArt
+
+export mercuryScreen = frame {
+  doc: "Mercury's own ring, close up. It is the closest to the Sun, so nothing else fits in between.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.mercury.ground,
+  overflow: .clip,
+  children: [
+    ring,
+    sun,
+    next,
+    nextFlag,
+    title,
+    cake,
+    bar,
+    copy,
+    note,
+    coreSample
+  ],
+
+  ring = frame {
+    left: 0px,
+    top: 0px,
+    width: 1440px,
+    height: 796px,
+    fill: {image: {ref: ringArt, sizing: .stretch}}
+  }
+
+  sun = frame {
+    left: -360px,
+    top: 98px,
+    width: 600px,
+    height: 600px,
+    fill: {image: {ref: sunCake, sizing: .fit}}
+  }
+
+  next = frame {
+    left: 1315px,
+    top: 391px,
+    width: 310px,
+    height: 282px,
+    fill: {image: {ref: venusCake, sizing: .fit}}
+  }
+
+  nextFlag = frame : flags.flag {
+    left: 1340px,
+    top: 404px,
+
+    paper {
+      name {
+        fill[0].color: colors.venus.title,
+        contents: "Venus"
+      }
+    }
+  }
+
+  title = text {
+    left: 224px,
+    top: 104px,
+    fill: colors.mercury.title,
+    contents: "Mercury",
+    font-size: 196,
+    font-family: "Bagel Fat One",
+    line-height: 1
+  }
+
+  cake = frame {
+    left: 575px,
+    top: 62px,
+    width: 745px,
+    height: 677px,
+    fill: {image: {ref: mercuryCake, sizing: .fit}}
+  }
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 28px,
+
+    box {
+      fill[0].color: colors.mercury.ink
+    }
+
+    places {
+      table {
+        fill[0].color: colors.mercury.ink
+      }
+
+      mercury {
+        fill[0].color: colors.mercury.ink,
+        underline: .single
+      }
+
+      venus {
+        fill[0].color: colors.mercury.ink
+      }
+
+      earth {
+        fill[0].color: colors.mercury.ink
+      }
+
+      mars {
+        fill[0].color: colors.mercury.ink
+      }
+
+      jupiter {
+        fill[0].color: colors.mercury.ink
+      }
+
+      saturn {
+        fill[0].color: colors.mercury.ink
+      }
+
+      uranus {
+        fill[0].color: colors.mercury.ink
+      }
+
+      neptune {
+        fill[0].color: colors.mercury.ink
+      }
+    }
+
+    wordmark {
+      fill[0].color: colors.mercury.ink
+    }
+  }
+
+  copy = frame {
+    left: 230px,
+    top: 352px,
+    width: 352px,
+    layout: {stack: {direction: .column, item-gap: 20px}},
+    children: [about, serves, add],
+
+    about = text {
+      width: 100%,
+      fill: colors.mercury.ink,
+      contents: "Black sesame outside, molten white chocolate nearly all the way in. The real one is mostly metal, so ours is mostly filling.",
+      font-size: 22,
+      font-family: "Hanken Grotesk",
+      font-style: "Medium",
+      line-height: 1.35
+    }
+
+    serves = text {
+      width: 100%,
+      fill: colors.mercury.ink,
+      contents: "Serves the impatient. A year is 88 days.",
+      font-size: 22,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.35
+    }
+
+    add = frame : buttons.button {
+      fill[0].color: colors.mercury.ink
+    }
+  }
+
+  note = text {
+    left: 64px,
+    top: 728px,
+    width: 540px,
+    fill: colors.mercury.ink,
+    contents: "From crust to centre. Every layer is as thick as the real one, except the crust. We cheated so you could see it.",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.35
+  }
+
+  coreSample = frame {
+    left: 0px,
+    top: 796px,
+    width: 1440px,
+    height: 104px,
+    layout: {stack: {}},
+    children: [layer1, layer2, layer3, layer4],
+
+    layer1 = frame : segments.segment {
+      width: 28px,
+      padding-left: 10px,
+      padding-right: 10px,
+      fill[0].color: colors.layers.chocolate,
+
+      real {
+        fill[0].color: colors.base.white,
+        display: .none
+      }
+
+      flavour {
+        fill[0].color: colors.base.white,
+        display: .none
+      }
+    }
+
+    layer2 = frame : segments.segment {
+      width: 220px,
+      fill[0].color: colors.layers.sesame,
+
+      real {
+        fill[0].color: colors.base.white,
+        contents: "Rocky mantle"
+      }
+
+      flavour {
+        fill[0].color: colors.base.white,
+        contents: "Black sesame"
+      }
+    }
+
+    layer3 = frame : segments.segment {
+      width: 602px,
+      fill[0].color: colors.layers.white-chocolate,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Outer core, liquid metal"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Molten white chocolate"
+      }
+    }
+
+    layer4 = frame : segments.segment {
+      width: 590px,
+      fill[0].color: colors.layers.silver-sugar,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Inner core, solid metal"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Silver sugar"
+      }
+    }
+  }
+}

@@ -10,6 +10,12 @@ export earth = tokens {
   title: #1446b8
 }
 
+export mercury = tokens {
+  ground: #ff8f2b,
+  ink: #3a1503,
+  title: #5c1a00
+}
+
 export venus = tokens {
   ground: #ffae33,
   ink: #4a1d06,
@@ -34,7 +40,29 @@ export saturn = tokens {
   title: #7a1262
 }
 
+export uranus = tokens {
+  ground: #7db6f2,
+  ink: #06303f,
+  title: #084f63
+}
+
+export neptune = tokens {
+  ground: #6ea6ee,
+  ink: #0d1d5c,
+  title: #14298c
+}
+
 export layers = tokens {
+  sesame: #57504c,
+  white-chocolate: #f3e8cf,
+  silver-sugar: #c4c9d4,
+  peppermint: #86dbdc,
+  coconut: #f4efe4,
+  icy-mint: #14757a,
+  dark-truffle: #40190f,
+  blue-icing: #2c67cc,
+  lemon: #f4d878,
+  blueberry: #1b2f96,
   chocolate: #3b1d12,
   vanilla: #f3d28c,
   caramel-sponge: #e0a45a,
@@ -42,7 +70,7 @@ export layers = tokens {
   ginger: #e3a652,
   lime: #b9cc45,
   burnt-sugar: #5e2408,
-  mocha: #C3935F,
+  mocha: #c3935f,
   chocolate-sponge: #4b2716,
   cherry-jam: #a80f1f,
   white-truffle: #ebd3b0,

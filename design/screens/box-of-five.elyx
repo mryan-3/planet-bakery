@@ -30,7 +30,7 @@ export boxOfFiveScreen = frame {
 
   title = text {
     left: 64px,
-    top: 216px,
+    top: 161px,
     fill: colors.earth.title,
     contents: "Your box",
     font-size: 104,
@@ -40,7 +40,7 @@ export boxOfFiveScreen = frame {
 
   count = text {
     left: 64px,
-    top: 344px,
+    top: 289px,
     width: 480px,
     fill: colors.earth.ink,
     contents: "Five slices make a proper box. There's space for one more, if they're hungry.",
@@ -52,7 +52,7 @@ export boxOfFiveScreen = frame {
 
   more = text {
     left: 64px,
-    top: 446px,
+    top: 391px,
     fill: colors.earth.ink,
     contents: "Pop another one in",
     font-size: 20,
@@ -63,12 +63,12 @@ export boxOfFiveScreen = frame {
 
   shelf = frame : shelves.sliceShelf {
     left: 64px,
-    top: 486px
+    top: 431px
   }
 
   done = frame : buttons.button {
     left: 64px,
-    top: 608px,
+    top: 663px,
     width: 169px,
     height: 60px,
 
@@ -80,7 +80,7 @@ export boxOfFiveScreen = frame {
 
   honest = text {
     left: 64px,
-    top: 692px,
+    top: 747px,
     fill: colors.earth.ink,
     contents: "This is a pretend bakery. Nothing is for sale, sadly.",
     font-size: 16,

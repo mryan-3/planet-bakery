@@ -116,6 +116,18 @@ export marsScreen = frame {
     }
 
     places {
+      mercury {
+        fill[0].color: colors.mars.ink
+      }
+
+      uranus {
+        fill[0].color: colors.mars.ink
+      }
+
+      neptune {
+        fill[0].color: colors.mars.ink
+      }
+
       saturn {
         fill[0].color: colors.mars.ink
       }

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest"
-import { isPlanetId, planetIds, planets } from "../data/planets"
+import { planetIds, planets } from "../data/planets"
 import { frameOf, mixFrames } from "./frame"
 import { sceneFor } from "./scene"
 import { ringIds, type Size, type View } from "./types"
@@ -56,7 +56,7 @@ test("flags stay on their cakes while the table slides away", () => {
   for (const t of [0.05, 0.15, 0.25, 0.75, 0.9]) {
     const { bodies, tags } = mixFrames(from, to, t)
     ringIds.forEach((id, i) => {
-      if (!isPlanetId(id) || tags[i].kind !== "flag" || tags[i].seen < 0.02) return
+      if (tags[i].kind !== "flag" || tags[i].seen < 0.02) return
       const across = (tags[i].x - bodies[i].x) / bodies[i].w
       expect(across, `${id} at ${t}`).toBeGreaterThan(0)
       expect(across, `${id} at ${t}`).toBeLessThan(0.5)

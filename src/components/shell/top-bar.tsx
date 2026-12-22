@@ -17,7 +17,7 @@ const TopBar = ({ route }: { route: Route }) => {
         Planet Bakery
       </a>
       {browsing && (
-        <nav aria-label="Planets" className="absolute inset-x-0 mx-auto hidden w-fit gap-8 wide:flex">
+        <nav aria-label="Planets" className="hidden gap-3 wide:flex xl:gap-6 2xl:gap-8">
           <BarLink href="#/" current={route.place === "table"}>
             The table
           </BarLink>

@@ -6,7 +6,7 @@ const gift: Gift = {
   from: "Amani",
   note: "Happy birthday!\nSave me ~one~ slice.",
   ride: "comet",
-  slices: ["earth", "mars", "saturn", "venus", "jupiter", "earth"],
+  slices: ["mercury", "mars", "saturn", "uranus", "jupiter", "neptune"],
 }
 
 test("a box survives the trip through a link", () => {

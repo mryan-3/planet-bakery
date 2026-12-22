@@ -9,11 +9,14 @@
 :root { --s: 1; --strip: 104px; --planet-size: 196px; --copy-x: 230px; --title-y: 104px; }
 
 [data-look="table"] { --ground: #6ea6ee; --ink: #12296b; --title: #12296b; }
+[data-look="mercury"] { --ground: #ff8f2b; --ink: #3a1503; --title: #5c1a00; }
 [data-look="venus"] { --ground: #ffae33; --ink: #4a1d06; --title: #9c2f00; }
 [data-look="earth"] { --ground: #ffc93c; --ink: #12296b; --title: #1446b8; }
 [data-look="mars"] { --ground: #ffbda6; --ink: #4a1010; --title: #b01e1e; }
 [data-look="jupiter"] { --ground: #f9cfc4; --ink: #3f1712; --title: #9e1220; }
 [data-look="saturn"] { --ground: #a3d0f7; --ink: #430b36; --title: #7a1262; }
+[data-look="uranus"] { --ground: #7db6f2; --ink: #06303f; --title: #084f63; }
+[data-look="neptune"] { --ground: #6ea6ee; --ink: #0d1d5c; --title: #14298c; }
 
 @theme static {
   --color-ring-mercury: #ff8f2b;
@@ -55,6 +58,16 @@
   --color-vanilla-airy: #f7e7b4;
   --color-blackcurrant: #6e1158;
   --color-praline: #7b4420;
+  --color-sesame: #57504c;
+  --color-white-chocolate: #f3e8cf;
+  --color-silver-sugar: #c4c9d4;
+  --color-peppermint: #86dbdc;
+  --color-coconut: #f4efe4;
+  --color-icy-mint: #14757a;
+  --color-dark-truffle: #40190f;
+  --color-blue-icing: #2c67cc;
+  --color-lemon: #f4d878;
+  --color-blueberry: #1b2f96;
 
   --radius-box: 1.75rem;
   --radius-tile: 0.75rem;

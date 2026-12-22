@@ -4,7 +4,9 @@ use "resources/fonts/HankenGrotesk.ttf"
 import "tokens/colors.elyx" as colors
 import "components/top-bar.elyx" as bars
 import "components/flag.elyx" as flags
-import "components/doily.elyx" as doilies
+import "resources/assets/planets/mercury.png" as mercuryCake
+import "resources/assets/planets/uranus.png" as uranusCake
+import "resources/assets/planets/neptune.png" as neptuneCake
 import "resources/assets/planets/sun.png" as sunTart
 import "resources/assets/planets/earth.png" as earthCake
 import "resources/assets/planets/venus.png" as venusCake
@@ -24,7 +26,9 @@ export tableScreen = frame {
     title,
     about,
     neptune,
+    neptuneFlag,
     uranus,
+    uranusFlag,
     mercury,
     mercuryName,
     saturn,
@@ -64,7 +68,7 @@ export tableScreen = frame {
     top: 112px,
     width: 366px,
     fill: colors.earth.ink,
-    contents: "Eight planets on one table, in their real order. Five are out of the oven. The rest are still baking.",
+    contents: "Eight planets on one table, in their real order. All of them are out of the oven at last.",
     font-size: 22,
     font-family: "Hanken Grotesk",
     font-style: "Medium",
@@ -164,66 +168,62 @@ export tableScreen = frame {
     }
   }
 
-  mercury = frame : doilies.doily {
-    left: 474px,
-    top: 820px,
-    width: 40px,
-    height: 40px,
-
-    paper {
-      width: 40px,
-      height: 40px
-    }
-
-    name {
-      display: .none
-    }
-  }
-
-  uranus = frame : doilies.doily {
-    left: 1289px,
-    top: 387px,
-    width: 84px,
-    height: 110px,
-
-    name {
-      left: -33px,
-      top: 86px,
-      contents: "Uranus"
-    }
-
-    paper {
-      width: 84px,
-      height: 84px
-    }
-  }
-
-  neptune = frame : doilies.doily {
-    left: 13px,
-    top: 275px,
-    width: 84px,
-    height: 110px,
-
-    name {
-      left: -33px,
-      top: 86px,
-      contents: "Neptune"
-    }
-
-    paper {
-      width: 84px,
-      height: 84px
-    }
+  mercury = frame {
+    left: 440px,
+    top: 774px,
+    width: 124px,
+    height: 113px,
+    fill: {image: {ref: mercuryCake, sizing: .fit}}
   }
 
   mercuryName = text {
-    left: 402px,
-    top: 830px,
+    left: 372px,
+    top: 820px,
     fill: colors.earth.ink,
     contents: "Mercury",
     font-size: 16,
     font-family: "Hanken Grotesk",
     font-style: "SemiBold"
+  }
+
+  uranus = frame {
+    left: 1196px,
+    top: 356px,
+    width: 236px,
+    height: 215px,
+    fill: {image: {ref: uranusCake, sizing: .fit}}
+  }
+
+  uranusFlag = frame : flags.flag {
+    left: 1292px,
+    top: 352px,
+
+    paper {
+      name {
+        fill[0].color: colors.uranus.title,
+        contents: "Uranus"
+      }
+    }
+  }
+
+  neptune = frame {
+    left: 14px,
+    top: 318px,
+    width: 220px,
+    height: 200px,
+    fill: {image: {ref: neptuneCake, sizing: .fit}}
+  }
+
+  neptuneFlag = frame : flags.flag {
+    left: 72px,
+    top: 318px,
+
+    paper {
+      name {
+        fill[0].color: colors.neptune.title,
+        contents: "Neptune"
+      }
+    }
   }
 
   bar = frame : bars.topBar {

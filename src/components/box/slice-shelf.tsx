@@ -8,7 +8,7 @@ const SliceShelf = ({ count }: { count: number }) => {
   return (
     <div className="flex w-full flex-col gap-3">
       <p className="text-lg font-bold wide:text-xl">{count ? "Pop another one in" : "Pop one in"}</p>
-      <ul className="grid grid-cols-5 gap-2 wide:flex wide:gap-3">
+      <ul className="grid grid-cols-4 gap-2 wide:w-fit wide:gap-3">
         {planetIds.map((id) => (
           <li key={id} data-look={id}>
             <Button

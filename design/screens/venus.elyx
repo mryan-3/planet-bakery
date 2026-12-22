@@ -6,7 +6,7 @@ import "components/top-bar.elyx" as bars
 import "components/button.elyx" as buttons
 import "components/segment.elyx" as segments
 import "components/flag.elyx" as flags
-import "components/doily.elyx" as doilies
+import "resources/assets/planets/mercury.png" as mercuryCake
 import "resources/assets/planets/sun.png" as sunTart
 import "resources/assets/planets/earth.png" as earthCake
 import "resources/assets/planets/venus.png" as venusCake
@@ -22,6 +22,7 @@ export venusScreen = frame {
     ring,
     sun,
     mercury,
+    mercuryName,
     next,
     nextFlag,
     title,
@@ -48,23 +49,22 @@ export venusScreen = frame {
     fill: {image: {ref: sunTart, sizing: .fit}}
   }
 
-  mercury = frame : doilies.doily {
-    left: 119px,
-    top: 523px,
-    width: 40px,
-    height: 66px,
+  mercury = frame {
+    left: 112px,
+    top: 500px,
+    width: 84px,
+    height: 76px,
+    fill: {image: {ref: mercuryCake, sizing: .fit}}
+  }
 
-    name {
-      fill[0].color: colors.venus.ink,
-      left: -55px,
-      top: 42px,
-      contents: "Mercury"
-    }
-
-    paper {
-      width: 40px,
-      height: 40px
-    }
+  mercuryName = text {
+    left: 124px,
+    top: 579px,
+    fill: colors.venus.ink,
+    contents: "Mercury",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "SemiBold"
   }
 
   next = frame {
@@ -107,6 +107,18 @@ export venusScreen = frame {
     }
 
     places {
+      mercury {
+        fill[0].color: colors.venus.ink
+      }
+
+      uranus {
+        fill[0].color: colors.venus.ink
+      }
+
+      neptune {
+        fill[0].color: colors.venus.ink
+      }
+
       saturn {
         fill[0].color: colors.venus.ink
       }

@@ -5,6 +5,9 @@ import "tokens/colors.elyx" as colors
 import "components/top-bar.elyx" as bars
 import "components/flag.elyx" as flags
 import "resources/assets/planets/sun.png" as sunTart
+import "resources/assets/planets/mercury.png" as mercuryCake
+import "resources/assets/planets/uranus.png" as uranusCake
+import "resources/assets/planets/neptune.png" as neptuneCake
 import "resources/assets/planets/earth.png" as earthCake
 import "resources/assets/planets/venus.png" as venusCake
 import "resources/assets/planets/jupiter.png" as jupiterCake
@@ -31,6 +34,12 @@ export phoneTableScreen = frame {
     marsFlag,
     earth,
     earthFlag,
+    mercury,
+    mercuryName,
+    uranus,
+    uranusName,
+    neptune,
+    neptuneName,
     bar
   ],
 
@@ -45,7 +54,7 @@ export phoneTableScreen = frame {
   title = text {
     left: 20px,
     top: 76px,
-    width: 360px,
+    width: 235px,
     fill: colors.earth.ink,
     contents: "Baked by the Sun",
     font-size: 42,
@@ -87,16 +96,16 @@ export phoneTableScreen = frame {
   }
 
   saturn = frame {
-    left: 32px,
-    top: 211px,
-    width: 300px,
-    height: 192px,
+    left: 4px,
+    top: 224px,
+    width: 276px,
+    height: 176px,
     fill: {image: {ref: saturnCake, sizing: .fit}}
   }
 
   saturnFlag = frame : flags.flag {
-    left: 139px,
-    top: 198px,
+    left: 102px,
+    top: 211px,
 
     paper {
       name {
@@ -142,6 +151,60 @@ export phoneTableScreen = frame {
         contents: "Jupiter"
       }
     }
+  }
+
+  mercury = frame {
+    left: 296px,
+    top: 724px,
+    width: 84px,
+    height: 76px,
+    fill: {image: {ref: mercuryCake, sizing: .fit}}
+  }
+
+  mercuryName = text {
+    left: 308px,
+    top: 800px,
+    fill: colors.earth.ink,
+    contents: "Mercury",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "SemiBold"
+  }
+
+  uranus = frame {
+    left: 276px,
+    top: 240px,
+    width: 108px,
+    height: 98px,
+    fill: {image: {ref: uranusCake, sizing: .fit}}
+  }
+
+  uranusName = text {
+    left: 304px,
+    top: 340px,
+    fill: colors.earth.ink,
+    contents: "Uranus",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "SemiBold"
+  }
+
+  neptune = frame {
+    left: 272px,
+    top: 84px,
+    width: 108px,
+    height: 98px,
+    fill: {image: {ref: neptuneCake, sizing: .fit}}
+  }
+
+  neptuneName = text {
+    left: 296px,
+    top: 184px,
+    fill: colors.earth.ink,
+    contents: "Neptune",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "SemiBold"
   }
 
   bar = frame : bars.topBar {

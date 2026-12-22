@@ -5,7 +5,8 @@ import "tokens/colors.elyx" as colors
 import "components/top-bar.elyx" as bars
 import "components/button.elyx" as buttons
 import "components/segment.elyx" as segments
-import "components/doily.elyx" as doilies
+import "components/flag.elyx" as flags
+import "resources/assets/planets/uranus.png" as uranusCake
 import "resources/assets/planets/sun.png" as sunTart
 import "resources/assets/planets/earth.png" as earthCake
 import "resources/assets/planets/jupiter.png" as jupiterCake
@@ -26,7 +27,7 @@ export saturnScreen = frame {
     mars,
     jupiter,
     next,
-    nextName,
+    nextFlag,
     title,
     cake,
     bar,
@@ -75,30 +76,24 @@ export saturnScreen = frame {
     fill: {image: {ref: jupiterCake, sizing: .fit}}
   }
 
-  next = frame : doilies.doily {
-    left: 1364px,
-    top: 500px,
-    width: 120px,
-    height: 120px,
-
-    paper {
-      width: 120px,
-      height: 120px
-    }
-
-    name {
-      display: .none
-    }
+  next = frame {
+    left: 1290px,
+    top: 380px,
+    width: 370px,
+    height: 336px,
+    fill: {image: {ref: uranusCake, sizing: .fit}}
   }
 
-  nextName = text {
-    left: 1374px,
-    top: 626px,
-    fill: colors.saturn.ink,
-    contents: "Uranus",
-    font-size: 16,
-    font-family: "Hanken Grotesk",
-    font-style: "SemiBold"
+  nextFlag = frame : flags.flag {
+    left: 1348px,
+    top: 404px,
+
+    paper {
+      name {
+        fill[0].color: colors.uranus.title,
+        contents: "Uranus"
+      }
+    }
   }
 
   title = text {
@@ -128,6 +123,18 @@ export saturnScreen = frame {
     }
 
     places {
+      mercury {
+        fill[0].color: colors.saturn.ink
+      }
+
+      uranus {
+        fill[0].color: colors.saturn.ink
+      }
+
+      neptune {
+        fill[0].color: colors.saturn.ink
+      }
+
       saturn {
         fill[0].color: colors.saturn.ink,
         underline: .single

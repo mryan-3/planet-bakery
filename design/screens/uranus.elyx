@@ -1,0 +1,283 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/button.elyx" as buttons
+import "components/segment.elyx" as segments
+import "components/flag.elyx" as flags
+import "resources/assets/planets/sun.png" as sunCake
+import "resources/assets/planets/jupiter.png" as jupiterCake
+import "resources/assets/planets/mars.png" as marsCake
+import "resources/assets/planets/neptune.png" as neptuneCake
+import "resources/assets/planets/saturn.png" as saturnCake
+import "resources/assets/planets/uranus.png" as uranusCake
+import "resources/assets/art/ring-uranus.svg" as ringArt
+
+export uranusScreen = frame {
+  doc: "Uranus's own ring, close up.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.uranus.ground,
+  overflow: .clip,
+  children: [
+    ring,
+    sun,
+    mars,
+    jupiter,
+    saturn,
+    next,
+    nextFlag,
+    title,
+    cake,
+    bar,
+    copy,
+    note,
+    coreSample
+  ],
+
+  ring = frame {
+    left: 0px,
+    top: 0px,
+    width: 1440px,
+    height: 796px,
+    fill: {image: {ref: ringArt, sizing: .stretch}}
+  }
+
+  sun = frame {
+    left: -116px,
+    top: 342px,
+    width: 112px,
+    height: 112px,
+    fill: {image: {ref: sunCake, sizing: .fit}}
+  }
+
+  mars = frame {
+    left: 16px,
+    top: 286px,
+    width: 44px,
+    height: 40px,
+    fill: {image: {ref: marsCake, sizing: .fit}}
+  }
+
+  jupiter = frame {
+    left: 40px,
+    top: 222px,
+    width: 88px,
+    height: 80px,
+    fill: {image: {ref: jupiterCake, sizing: .fit}}
+  }
+
+  saturn = frame {
+    left: 22px,
+    top: 470px,
+    width: 128px,
+    height: 82px,
+    fill: {image: {ref: saturnCake, sizing: .fit}}
+  }
+
+  next = frame {
+    left: 1280px,
+    top: 391px,
+    width: 330px,
+    height: 300px,
+    fill: {image: {ref: neptuneCake, sizing: .fit}}
+  }
+
+  nextFlag = frame : flags.flag {
+    left: 1312px,
+    top: 404px,
+
+    paper {
+      name {
+        fill[0].color: colors.neptune.title,
+        contents: "Neptune"
+      }
+    }
+  }
+
+  title = text {
+    left: 224px,
+    top: 104px,
+    fill: colors.uranus.title,
+    contents: "Uranus",
+    font-size: 196,
+    font-family: "Bagel Fat One",
+    line-height: 1
+  }
+
+  cake = frame {
+    left: 575px,
+    top: 62px,
+    width: 745px,
+    height: 677px,
+    fill: {image: {ref: uranusCake, sizing: .fit}}
+  }
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 28px,
+
+    box {
+      fill[0].color: colors.uranus.ink
+    }
+
+    places {
+      table {
+        fill[0].color: colors.uranus.ink
+      }
+
+      mercury {
+        fill[0].color: colors.uranus.ink
+      }
+
+      venus {
+        fill[0].color: colors.uranus.ink
+      }
+
+      earth {
+        fill[0].color: colors.uranus.ink
+      }
+
+      mars {
+        fill[0].color: colors.uranus.ink
+      }
+
+      jupiter {
+        fill[0].color: colors.uranus.ink
+      }
+
+      saturn {
+        fill[0].color: colors.uranus.ink
+      }
+
+      uranus {
+        fill[0].color: colors.uranus.ink,
+        underline: .single
+      }
+
+      neptune {
+        fill[0].color: colors.uranus.ink
+      }
+    }
+
+    wordmark {
+      fill[0].color: colors.uranus.ink
+    }
+  }
+
+  copy = frame {
+    left: 230px,
+    top: 352px,
+    width: 352px,
+    layout: {stack: {direction: .column, item-gap: 20px}},
+    children: [about, serves, add],
+
+    about = text {
+      width: 100%,
+      fill: colors.uranus.ink,
+      contents: "Peppermint icing, coconut sponge and icy mint. It rolls around on its side, so its chocolate ring stands upright.",
+      font-size: 22,
+      font-family: "Hanken Grotesk",
+      font-style: "Medium",
+      line-height: 1.35
+    }
+
+    serves = text {
+      width: 100%,
+      fill: colors.uranus.ink,
+      contents: "Serves anyone lying down.",
+      font-size: 22,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.35
+    }
+
+    add = frame : buttons.button {
+      fill[0].color: colors.uranus.ink
+    }
+  }
+
+  note = text {
+    left: 64px,
+    top: 728px,
+    width: 540px,
+    fill: colors.uranus.ink,
+    contents: "From clouds to centre. Uranus's real layers melt into each other, so these edges are our best guess.",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.35
+  }
+
+  coreSample = frame {
+    left: 0px,
+    top: 796px,
+    width: 1440px,
+    height: 104px,
+    layout: {stack: {}},
+    children: [layer1, layer2, layer3, layer4],
+
+    layer1 = frame : segments.segment {
+      width: 100px,
+      padding-left: 10px,
+      padding-right: 10px,
+      fill[0].color: colors.layers.peppermint,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        display: .none
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        display: .none
+      }
+    }
+
+    layer2 = frame : segments.segment {
+      width: 332px,
+      fill[0].color: colors.layers.coconut,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Hydrogen and helium"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Coconut sponge"
+      }
+    }
+
+    layer3 = frame : segments.segment {
+      width: 720px,
+      fill[0].color: colors.layers.icy-mint,
+
+      real {
+        fill[0].color: colors.base.white,
+        contents: "Hot, squashed ice"
+      }
+
+      flavour {
+        fill[0].color: colors.base.white,
+        contents: "Icy mint"
+      }
+    }
+
+    layer4 = frame : segments.segment {
+      width: 288px,
+      fill[0].color: colors.layers.dark-truffle,
+
+      real {
+        fill[0].color: colors.base.white,
+        contents: "Rocky heart, probably"
+      }
+
+      flavour {
+        fill[0].color: colors.base.white,
+        contents: "Dark truffle"
+      }
+    }
+  }
+}

@@ -13,6 +13,20 @@ const layer = (
 ): Layer => ({ slug: flavour.toLowerCase().replaceAll(" ", "-"), flavour, real, share, tone, fact, aside })
 
 const layers = {
+  mercury: [
+    layer(28, "bg-chocolate text-white", "Cocoa crust", "Crust",
+      "Mercury has almost no air to protect it, so its ground is covered in craters. It gets to about 430 degrees in the day and drops to minus 180 at night.",
+      "Best eaten at sunset."),
+    layer(220, "bg-sesame text-white", "Black sesame", "Rocky mantle",
+      "All of Mercury's rock fits in a shell about 400 km thick. One idea is that a huge crash knocked the rest of it off, long ago.",
+      "Somebody has already had a bite."),
+    layer(602, "bg-white-chocolate text-chocolate", "Molten white chocolate", "Outer core, liquid metal",
+      "The metal core takes up about 85% of the way from the middle to the ground. This part is still liquid, and it gives Mercury a weak magnetic field.",
+      "It should have set by now. We're as surprised as anyone."),
+    layer(590, "bg-silver-sugar text-chocolate", "Silver sugar", "Inner core, solid metal",
+      "A solid ball of iron, probably about 2,000 km across. That's nearly as big as the one inside Earth, in a planet not much bigger than our Moon.",
+      "Mind your teeth."),
+  ],
   venus: [
     layer(28, "bg-chocolate text-white", "Chocolate crust", "Crust",
       "This is the ground on Venus: rock covered in old lava, with more volcanoes than any other planet. The air above it is hot enough to melt lead.",
@@ -88,6 +102,34 @@ const layers = {
     layer(303, "bg-praline text-white", "Praline", "Rock and ice, roughly",
       "About 17 Earths' worth of rock and ice, mixed into the hydrogen around it. The Cassini spacecraft helped to find it by watching ripples in the rings.",
       "The rings gave the recipe away."),
+  ],
+  uranus: [
+    layer(100, "bg-peppermint text-chocolate", "Peppermint icing", "Cloud tops",
+      "Methane in the air soaks up red light, which is why Uranus looks blue-green. The clouds also hold the gas that makes rotten eggs smell.",
+      "Ours smells of peppermint. You're welcome."),
+    layer(332, "bg-coconut text-chocolate", "Coconut sponge", "Hydrogen and helium",
+      "A deep, cold blanket of gas. Uranus has the coldest air of any planet, down to about minus 224 degrees.",
+      "Keep refrigerated."),
+    layer(720, "bg-icy-mint text-white", "Icy mint", "Hot, squashed ice",
+      "Scientists call this ice, but it's a hot, thick mix of water, ammonia and methane. It may be squeezed so hard that diamonds form and fall like rain.",
+      "Those crystals are sugar. We checked."),
+    layer(288, "bg-dark-truffle text-white", "Dark truffle", "Rocky heart, probably",
+      "There may be a small rocky core, a bit lighter than Earth. Only one spacecraft has ever flown past, Voyager 2 in 1986, so this is a good guess.",
+      "We guessed chocolate."),
+  ],
+  neptune: [
+    layer(100, "bg-blue-icing text-white", "Blue icing", "Cloud tops",
+      "The winds here can pass 2,000 km an hour, the fastest on any planet. The dark spot is a storm. Voyager 2 saw one about as wide as Earth, and a few years later it had gone.",
+      "Eat it before it blows away."),
+    layer(217, "bg-lemon text-chocolate", "Lemon sponge", "Hydrogen and helium",
+      "Mostly hydrogen and helium, with some methane. Neptune gives off more than twice the heat it gets from the Sun, and nobody is quite sure why.",
+      "Still warm from the oven, 4.5 billion years on."),
+    layer(778, "bg-blueberry text-white", "Blueberry jam", "Hot, squashed ice",
+      "Most of Neptune is a hot, heavy soup of water, ammonia and methane. It carries electricity, and it probably makes Neptune's strange, lopsided magnetic field.",
+      "Our jam came out lopsided too."),
+    layer(345, "bg-white-truffle text-chocolate", "Vanilla truffle", "Rocky heart, probably",
+      "Rock and iron, probably about as heavy as Earth. It's so far away that light from the Sun takes four hours to get there.",
+      "Please allow extra time for delivery."),
   ],
 }
 

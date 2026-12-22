@@ -1,0 +1,271 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/button.elyx" as buttons
+import "components/segment.elyx" as segments
+import "resources/assets/planets/sun.png" as sunCake
+import "resources/assets/planets/jupiter.png" as jupiterCake
+import "resources/assets/planets/neptune.png" as neptuneCake
+import "resources/assets/planets/saturn.png" as saturnCake
+import "resources/assets/planets/uranus.png" as uranusCake
+import "resources/assets/art/ring-neptune.svg" as ringArt
+
+export neptuneScreen = frame {
+  doc: "Neptune's own ring, close up. It is the last stop, so no cake waits on the right.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.neptune.ground,
+  overflow: .clip,
+  children: [
+    ring,
+    sun,
+    jupiter,
+    saturn,
+    uranus,
+    uranusName,
+    title,
+    cake,
+    bar,
+    copy,
+    note,
+    coreSample
+  ],
+
+  ring = frame {
+    left: 0px,
+    top: 0px,
+    width: 1440px,
+    height: 796px,
+    fill: {image: {ref: ringArt, sizing: .stretch}}
+  }
+
+  sun = frame {
+    left: -106px,
+    top: 352px,
+    width: 92px,
+    height: 92px,
+    fill: {image: {ref: sunCake, sizing: .fit}}
+  }
+
+  jupiter = frame {
+    left: 30px,
+    top: 262px,
+    width: 66px,
+    height: 60px,
+    fill: {image: {ref: jupiterCake, sizing: .fit}}
+  }
+
+  saturn = frame {
+    left: 14px,
+    top: 420px,
+    width: 88px,
+    height: 56px,
+    fill: {image: {ref: saturnCake, sizing: .fit}}
+  }
+
+  uranus = frame {
+    left: 66px,
+    top: 496px,
+    width: 100px,
+    height: 91px,
+    fill: {image: {ref: uranusCake, sizing: .fit}}
+  }
+
+  uranusName = text {
+    left: 90px,
+    top: 592px,
+    fill: colors.neptune.ink,
+    contents: "Uranus",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.5
+  }
+
+  title = text {
+    left: 224px,
+    top: 104px,
+    fill: colors.neptune.title,
+    contents: "Neptune",
+    font-size: 196,
+    font-family: "Bagel Fat One",
+    line-height: 1
+  }
+
+  cake = frame {
+    left: 575px,
+    top: 62px,
+    width: 745px,
+    height: 677px,
+    fill: {image: {ref: neptuneCake, sizing: .fit}}
+  }
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 28px,
+
+    box {
+      fill[0].color: colors.neptune.ink
+    }
+
+    places {
+      table {
+        fill[0].color: colors.neptune.ink
+      }
+
+      mercury {
+        fill[0].color: colors.neptune.ink
+      }
+
+      venus {
+        fill[0].color: colors.neptune.ink
+      }
+
+      earth {
+        fill[0].color: colors.neptune.ink
+      }
+
+      mars {
+        fill[0].color: colors.neptune.ink
+      }
+
+      jupiter {
+        fill[0].color: colors.neptune.ink
+      }
+
+      saturn {
+        fill[0].color: colors.neptune.ink
+      }
+
+      uranus {
+        fill[0].color: colors.neptune.ink
+      }
+
+      neptune {
+        fill[0].color: colors.neptune.ink,
+        underline: .single
+      }
+    }
+
+    wordmark {
+      fill[0].color: colors.neptune.ink
+    }
+  }
+
+  copy = frame {
+    left: 230px,
+    top: 352px,
+    width: 352px,
+    layout: {stack: {direction: .column, item-gap: 20px}},
+    children: [about, serves, add],
+
+    about = text {
+      width: 100%,
+      fill: colors.neptune.ink,
+      contents: "Blue icing, lemon sponge and a very deep pool of blueberry jam. The candyfloss clouds are blown about by the fastest winds there are.",
+      font-size: 22,
+      font-family: "Hanken Grotesk",
+      font-style: "Medium",
+      line-height: 1.35
+    }
+
+    serves = text {
+      width: 100%,
+      fill: colors.neptune.ink,
+      contents: "Served one spacecraft, once.",
+      font-size: 22,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.35
+    }
+
+    add = frame : buttons.button {
+      fill[0].color: colors.neptune.ink
+    }
+  }
+
+  note = text {
+    left: 64px,
+    top: 728px,
+    width: 540px,
+    fill: colors.neptune.ink,
+    contents: "From clouds to centre. Neptune's real layers melt into each other, so these edges are our best guess.",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.35
+  }
+
+  coreSample = frame {
+    left: 0px,
+    top: 796px,
+    width: 1440px,
+    height: 104px,
+    layout: {stack: {}},
+    children: [layer1, layer2, layer3, layer4],
+
+    layer1 = frame : segments.segment {
+      width: 100px,
+      padding-left: 10px,
+      padding-right: 10px,
+      fill[0].color: colors.layers.blue-icing,
+
+      real {
+        fill[0].color: colors.base.white,
+        display: .none
+      }
+
+      flavour {
+        fill[0].color: colors.base.white,
+        display: .none
+      }
+    }
+
+    layer2 = frame : segments.segment {
+      width: 217px,
+      fill[0].color: colors.layers.lemon,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Hydrogen and helium"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Lemon sponge"
+      }
+    }
+
+    layer3 = frame : segments.segment {
+      width: 778px,
+      fill[0].color: colors.layers.blueberry,
+
+      real {
+        fill[0].color: colors.base.white,
+        contents: "Hot, squashed ice"
+      }
+
+      flavour {
+        fill[0].color: colors.base.white,
+        contents: "Blueberry jam"
+      }
+    }
+
+    layer4 = frame : segments.segment {
+      width: 345px,
+      fill[0].color: colors.layers.white-truffle,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Rocky heart, probably"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Vanilla truffle"
+      }
+    }
+  }
+}

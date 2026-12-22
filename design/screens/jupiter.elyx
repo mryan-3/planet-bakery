@@ -113,6 +113,18 @@ export jupiterScreen = frame {
     }
 
     places {
+      mercury {
+        fill[0].color: colors.jupiter.ink
+      }
+
+      uranus {
+        fill[0].color: colors.jupiter.ink
+      }
+
+      neptune {
+        fill[0].color: colors.jupiter.ink
+      }
+
       saturn {
         fill[0].color: colors.jupiter.ink
       }

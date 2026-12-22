@@ -1,7 +1,6 @@
-import type { PlanetId } from "../data/planets"
+import { planetIds as ringIds, type PlanetId } from "../data/planets"
 
-const ringIds = ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"] as const
-type BodyId = (typeof ringIds)[number]
+type BodyId = PlanetId
 
 type Tag = { kind: "flag"; x: number; y: number } | { kind: "below" | "before" }
 type Pose = { x: number; y: number; w: number; hidden?: boolean; tag?: Tag }
@@ -19,7 +18,7 @@ type Scene = {
   vars: Record<`--${string}`, string>
 }
 
-const heightOf = (id: BodyId) => (id === "saturn" ? 0.6386 : id === "mercury" || id === "uranus" || id === "neptune" ? 1 : 0.9093)
+const heightOf = (id: BodyId) => (id === "saturn" ? 0.6386 : 0.9093)
 const orderOf = (id: BodyId) => ringIds.indexOf(id)
 const mapBodies = <T,>(make: (id: BodyId) => T) =>
   Object.fromEntries(ringIds.map((id) => [id, make(id)])) as Record<BodyId, T>

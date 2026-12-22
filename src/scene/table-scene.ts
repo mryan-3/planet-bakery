@@ -3,27 +3,27 @@ import { mapBodies, ringIds, type BodyId, type Pose, type Scene, type Size } fro
 type Place = { x: number; y: number; w: number; flag?: [number, number] }
 
 const wide: Record<BodyId, Place> = {
-  mercury: { x: 474, y: 820, w: 40 },
+  mercury: { x: 440, y: 774, w: 124 },
   venus: { x: 910, y: 690, w: 190, flag: [49, -9] },
   earth: { x: 376, y: 481, w: 300, flag: [76, 18] },
   mars: { x: 903, y: 396, w: 260, flag: [65, 7] },
   jupiter: { x: 20, y: 593, w: 350, flag: [92, 27] },
   saturn: { x: 430, y: 109, w: 430, flag: [164, 1] },
-  uranus: { x: 1290, y: 388, w: 82 },
-  neptune: { x: 14, y: 276, w: 82 },
+  uranus: { x: 1196, y: 356, w: 236, flag: [96, -4] },
+  neptune: { x: 14, y: 318, w: 220, flag: [58, 0] },
 }
 const phone: Record<BodyId, Place> = {
-  mercury: { x: 322, y: 740, w: 28 },
+  mercury: { x: 296, y: 724, w: 84 },
   venus: { x: 17, y: 716, w: 96 },
   earth: { x: 30, y: 544, w: 190, flag: [47, -5] },
   mars: { x: 236, y: 433, w: 176, flag: [42, -8] },
   jupiter: { x: 2, y: 365, w: 150, flag: [29, -10] },
-  saturn: { x: 32, y: 211, w: 300, flag: [107, -13] },
-  uranus: { x: 326, y: 238, w: 44 },
-  neptune: { x: 330, y: 146, w: 40 },
+  saturn: { x: 4, y: 224, w: 276, flag: [98, -13] },
+  uranus: { x: 276, y: 240, w: 108 },
+  neptune: { x: 272, y: 84, w: 108 },
 }
-const wideRadii = [276, 338, 452, 556, 640, 770, 850]
-const phoneRadii = [172, 202, 322, 436, 486, 650, 712]
+const wideRadii = [276, 338, 452, 556, 640, 740, 806]
+const phoneRadii = [172, 202, 322, 436, 486, 590, 690]
 const flagHeight = 84
 
 const tableScene = ({ w, h, compact }: Size): Scene => {

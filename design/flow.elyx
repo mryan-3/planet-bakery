@@ -1,9 +1,12 @@
 import "screens/table.elyx" as tableScreenFile
+import "screens/mercury.elyx" as mercuryScreenFile
 import "screens/venus.elyx" as venusScreenFile
 import "screens/earth.elyx" as earthScreenFile
 import "screens/mars.elyx" as marsScreenFile
 import "screens/jupiter.elyx" as jupiterScreenFile
 import "screens/saturn.elyx" as saturnScreenFile
+import "screens/uranus.elyx" as uranusScreenFile
+import "screens/neptune.elyx" as neptuneScreenFile
 import "screens/earth-layer.elyx" as earthLayerScreenFile
 import "screens/box.elyx" as boxScreenFile
 import "screens/box-of-five.elyx" as boxOfFiveScreenFile
@@ -25,102 +28,117 @@ tableScreen = frame : tableScreenFile.tableScreen {
   top: 0px
 }
 
-venusScreen = frame : venusScreenFile.venusScreen {
+mercuryScreen = frame : mercuryScreenFile.mercuryScreen {
   left: 1800px,
+  top: 0px
+}
+
+venusScreen = frame : venusScreenFile.venusScreen {
+  left: 3600px,
   top: 0px
 }
 
 earthScreen = frame : earthScreenFile.earthScreen {
-  left: 3600px,
-  top: 0px
+  left: 0px,
+  top: 1200px
 }
 
 marsScreen = frame : marsScreenFile.marsScreen {
-  left: 0px,
+  left: 1800px,
   top: 1200px
 }
 
 jupiterScreen = frame : jupiterScreenFile.jupiterScreen {
-  left: 1800px,
+  left: 3600px,
   top: 1200px
 }
 
 saturnScreen = frame : saturnScreenFile.saturnScreen {
+  left: 0px,
+  top: 2400px
+}
+
+uranusScreen = frame : uranusScreenFile.uranusScreen {
+  left: 1800px,
+  top: 2400px
+}
+
+neptuneScreen = frame : neptuneScreenFile.neptuneScreen {
   left: 3600px,
-  top: 1200px
+  top: 2400px
 }
 
 earthLayerScreen = frame : earthLayerScreenFile.earthLayerScreen {
   left: 0px,
-  top: 2400px
+  top: 3600px
 }
 
 boxScreen = frame : boxScreenFile.boxScreen {
   left: 1800px,
-  top: 2400px
+  top: 3600px
 }
 
 boxOfFiveScreen = frame : boxOfFiveScreenFile.boxOfFiveScreen {
   left: 3600px,
-  top: 2400px
+  top: 3600px
 }
 
 sendScreen = frame : sendScreenFile.sendScreen {
   left: 0px,
-  top: 3600px
+  top: 4800px
 }
 
 arriveRoverScreen = frame : arriveRoverScreenFile.arriveRoverScreen {
   left: 1800px,
-  top: 3600px
+  top: 4800px
 }
 
 arriveCometScreen = frame : arriveCometScreenFile.arriveCometScreen {
   left: 3600px,
-  top: 3600px
+  top: 4800px
 }
 
 arriveParachuteScreen = frame : arriveParachuteScreenFile.arriveParachuteScreen {
   left: 0px,
-  top: 4800px
+  top: 6000px
 }
 
 giftShutScreen = frame : giftShutScreenFile.giftShutScreen {
   left: 1800px,
-  top: 4800px
+  top: 6000px
 }
 
 giftOpenScreen = frame : giftOpenScreenFile.giftOpenScreen {
   left: 3600px,
-  top: 4800px
+  top: 6000px
 }
 
 phoneTableScreen = frame : phoneTableScreenFile.phoneTableScreen {
   left: 0px,
-  top: 6000px
+  top: 7200px
 }
 
 phoneEarthScreen = frame : phoneEarthScreenFile.phoneEarthScreen {
   left: 750px,
-  top: 6000px
+  top: 7200px
 }
 
 phoneBoxScreen = frame : phoneBoxScreenFile.phoneBoxScreen {
   left: 1500px,
-  top: 6000px
+  top: 7200px
 }
 
 phoneSendScreen = frame : phoneSendScreenFile.phoneSendScreen {
   left: 2250px,
-  top: 6000px
+  top: 7200px
 }
 
 phoneArriveScreen = frame : phoneArriveScreenFile.phoneArriveScreen {
   left: 3000px,
-  top: 6000px
+  top: 7200px
 }
 
 phoneGiftScreen = frame : phoneGiftScreenFile.phoneGiftScreen {
   left: 3750px,
-  top: 6000px
+  top: 7200px
 }

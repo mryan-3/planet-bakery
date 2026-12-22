@@ -9,8 +9,8 @@ const TableView = () => {
         <PageTitle className={`max-w-[5.6em] text-hero leading-none text-balance ${rise}`}>Baked by the Sun</PageTitle>
       </div>
       <p data-words className="absolute top-28 right-gutter z-30 hidden w-copy text-lead leading-snug text-pretty wide:block">
-        Eight planets on one table, in their real order. Five are out of the oven. The rest are still
-        baking.
+        Eight planets on one table, in their real order. All of them are out of
+        the oven at last.
       </p>
     </div>
   )

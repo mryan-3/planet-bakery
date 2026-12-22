@@ -8,7 +8,9 @@ const boxLeast = 3
 const nameLimit = 20
 const noteLimit = 140
 
-const planetLetters: Record<PlanetId, string> = { venus: "v", earth: "e", mars: "m", jupiter: "j", saturn: "s" }
+const planetLetters: Record<PlanetId, string> = {
+  mercury: "c", venus: "v", earth: "e", mars: "m", jupiter: "j", saturn: "s", uranus: "u", neptune: "n",
+}
 const rideLetters: Record<RideId, string> = { rover: "r", comet: "c", parachute: "p" }
 
 const reader = <T extends string>(letters: Record<T, string>) =>

@@ -1,6 +1,6 @@
 import { layers, type Layer } from "./layers"
 
-const planetIds = ["venus", "earth", "mars", "jupiter", "saturn"] as const
+const planetIds = ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"] as const
 type PlanetId = (typeof planetIds)[number]
 
 type Planet = {
@@ -19,6 +19,15 @@ const melting = (name: string) =>
   `From clouds to centre. ${name}'s real layers melt into each other, so these edges are our best guess.`
 
 const planets: Record<PlanetId, Planet> = {
+  mercury: {
+    id: "mercury",
+    name: "Mercury",
+    about: "Black sesame outside, molten white chocolate nearly all the way in. The real one is mostly metal, so ours is mostly filling.",
+    serves: "Serves the impatient. A year is 88 days.",
+    note: realSize,
+    slice: "White chocolate",
+    layers: layers.mercury,
+  },
   venus: {
     id: "venus",
     name: "Venus",
@@ -63,6 +72,24 @@ const planets: Record<PlanetId, Planet> = {
     note: melting("Saturn"),
     slice: "Blackcurrant",
     layers: layers.saturn,
+  },
+  uranus: {
+    id: "uranus",
+    name: "Uranus",
+    about: "Peppermint icing, coconut sponge and icy mint. It rolls around on its side, so its chocolate ring stands upright.",
+    serves: "Serves anyone lying down.",
+    note: melting("Uranus"),
+    slice: "Icy mint",
+    layers: layers.uranus,
+  },
+  neptune: {
+    id: "neptune",
+    name: "Neptune",
+    about: "Blue icing, lemon sponge and a very deep pool of blueberry jam. The candyfloss clouds are blown about by the fastest winds there are.",
+    serves: "Served one spacecraft, once.",
+    note: melting("Neptune"),
+    slice: "Blueberry",
+    layers: layers.neptune,
   },
 }
 
