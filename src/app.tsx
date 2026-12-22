@@ -8,7 +8,7 @@ import { parseRoute, useHash, type Route } from "./lib/route"
 import { pageTitle } from "./lib/page-title"
 import { useOven } from "./lib/use-oven"
 import { useSize } from "./lib/use-size"
-import { useTravel } from "./lib/use-travel"
+import { useStage } from "./lib/use-stage"
 import { fullSizes } from "./scene/full-sizes"
 import { sceneFor } from "./scene/scene"
 import type { View } from "./scene/types"
@@ -26,25 +26,27 @@ const App = () => {
   const route = useMemo(() => parseRoute(hash), [hash])
   const size = useSize()
   const inOven = useOven(route.place === "table", cakeImages)
-  const scene = useMemo(() => sceneFor(viewOf(route, inOven), size), [route, inOven, size])
+  const view = useMemo(() => viewOf(route, inOven), [route, inOven])
+  const scene = useMemo(() => sceneFor(view, size), [view, size])
+  const { stage, canvas } = useStage(view, scene, size)
   const full = useMemo(() => fullSizes(size), [size])
   const planet = route.place === "planet" ? route.planet : null
   const look = planet ?? (route.place === "table" ? "table" : "earth")
   const fixed = planet !== null || route.place === "table"
 
-  useTravel(route.place === "planet" && route.layer === null ? planet : null, size.compact)
   useEffect(() => {
     document.title = pageTitle(route)
   }, [route])
 
   return (
     <main
+      ref={stage}
       data-look={look}
-      className={`relative overflow-clip text-ink ${fixed ? "touch-pinch-zoom" : ""}`}
+      className={`relative overflow-clip text-ink ${fixed && size.fits ? "touch-pinch-zoom" : ""}`}
       style={{ ...scene.vars, minHeight: size.h, height: fixed ? size.h : undefined }}
     >
-      <Rings rings={scene.rings} />
-      <Cakes scene={scene} full={full} planet={planet} />
+      <Rings canvas={canvas} />
+      <Cakes scene={scene} full={full} planet={planet} close={route.place === "planet" && route.layer !== null} />
       <TopBar route={route} />
       <CurrentView route={route} />
     </main>

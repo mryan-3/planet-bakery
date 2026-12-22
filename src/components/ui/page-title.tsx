@@ -1,3 +1,4 @@
+import { entrance } from "../../lib/entrance"
 import { useEffect, useRef, type ReactNode } from "react"
 
 let firstPage = true
@@ -6,7 +7,7 @@ const PageTitle = ({ children, className }: { children: ReactNode; className: st
   const heading = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
-    if (!firstPage) heading.current?.focus({ preventScroll: true })
+    if (!firstPage && !entrance.byScroll) heading.current?.focus({ preventScroll: true })
     firstPage = false
   }, [])
 

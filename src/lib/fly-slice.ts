@@ -1,7 +1,7 @@
 import type { PlanetId } from "../data/planets"
 
 const flySlice = (planet: PlanetId) => {
-  const cake = document.querySelector(`[data-cake="${planet}"]`)
+  const cake = document.querySelector(`[data-picture="${planet}"]`)
   const target = document.querySelector("[data-box-link]")
   if (!cake || !target || !Element.prototype.animate) return
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return

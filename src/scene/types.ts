@@ -11,7 +11,7 @@ type View =
   | { place: "oven" | "table" | "box" }
   | { place: "planet"; planet: PlanetId; layer: number | null }
 
-type Size = { w: number; h: number; compact: boolean }
+type Size = { w: number; h: number; compact: boolean; fits: boolean }
 type Scene = {
   rings: Rings
   sun: Pose

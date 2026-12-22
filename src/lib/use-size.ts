@@ -4,13 +4,15 @@ import type { Size } from "../scene/types"
 const compactBelow = 1120
 const shortest = { compact: 600, wide: 580 }
 
-let cached: Size = { w: 0, h: 0, compact: false }
+let cached: Size = { w: 0, h: 0, compact: false, fits: true }
 
 const measure = (): Size => {
   const w = document.documentElement.clientWidth || window.innerWidth
   const compact = w < compactBelow
-  const h = Math.max(window.innerHeight, compact ? shortest.compact : shortest.wide)
-  if (w !== cached.w || h !== cached.h) cached = { w, h, compact }
+  const least = compact ? shortest.compact : shortest.wide
+  const h = Math.max(window.innerHeight, least)
+  const fits = window.innerHeight >= least
+  if (w !== cached.w || h !== cached.h || fits !== cached.fits) cached = { w, h, compact, fits }
   return cached
 }
 

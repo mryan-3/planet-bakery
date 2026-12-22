@@ -12,3 +12,4 @@ Element.prototype.getAnimations = () => []
 Element.prototype.checkVisibility = () => true
 
 afterEach(cleanup)
+HTMLCanvasElement.prototype.getContext = () => null

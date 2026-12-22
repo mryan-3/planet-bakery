@@ -21,8 +21,13 @@ const parseRoute = (hash: string): Route => {
 const planetPath = (planet: PlanetId, layer?: string) =>
   layer ? `#/${planet}/${layer}` : `#/${planet}`
 
-const go = (path: string) => {
-  window.location.hash = path
+const go = (path: string, { replace = false } = {}) => {
+  if (!replace) {
+    window.location.hash = path
+    return
+  }
+  window.history.replaceState(null, "", path)
+  window.dispatchEvent(new HashChangeEvent("hashchange"))
 }
 
 const subscribe = (notify: () => void) => {
