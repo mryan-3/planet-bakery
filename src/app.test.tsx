@@ -3,8 +3,8 @@ import userEvent from "@testing-library/user-event"
 import { createAgent } from "@ui-sdk/react/agent"
 import { beforeEach, expect, test } from "vitest"
 import { App } from "./app"
-import { removeSlice, setName, useBox } from "./lib/box-store"
-import { decodeGift, encodeGift } from "./lib/gift-link"
+import { removeSlice, useBox, writeCard } from "./lib/box-store"
+import { decodeGift } from "./lib/gift-link"
 
 const agent = createAgent()
 
@@ -23,41 +23,70 @@ beforeEach(async () => {
   await visit("#/")
   const { unmount } = render(<EmptyTheBox />)
   await userEvent.click(screen.getByText("empty"))
-  act(() => setName(""))
+  act(() => writeCard({ name: "", from: "", note: "", ride: "rover" }))
   unmount()
 })
 
-test("fill a box, close the lid and get a link that opens to the same box", async () => {
+const press = (name: string | RegExp) => userEvent.click(screen.getByRole("button", { name }))
+const follow = async (name: string) => visit(screen.getByRole("link", { name }).getAttribute("href")!)
+const blanks = () => screen.queryAllByRole("link", { name: /^Pick a cake/ }).length
+
+test("pack three slices, write the card, preview it and send a link that opens to the same box", async () => {
+  const user = userEvent.setup()
   render(<App />)
   await visit("#/earth")
-  await userEvent.click(screen.getByRole("button", { name: "Add a slice" }))
-  await visit("#/mars")
-  await userEvent.click(screen.getByRole("button", { name: "Add a slice" }))
-  expect(screen.getByText("Mars slice added. 2 of 6 in your box.")).toBeTruthy()
+  await press("Add a slice")
+  expect(screen.getByText("Earth slice added. 1 of 6 in your box.")).toBeTruthy()
 
   await visit("#/box")
-  await userEvent.type(screen.getByLabelText("Whose name goes on the lid?"), "Amani")
-  expect(screen.getByText("For Amani, from Planet Bakery")).toBeTruthy()
-  await userEvent.click(screen.getByRole("button", { name: "Close the lid" }))
+  expect(blanks()).toBe(2)
+  await press("Add Mars")
+  expect(screen.queryByRole("link", { name: "Close the lid" })).toBeNull()
+  await press("Add Mars")
+  expect(blanks()).toBe(0)
 
-  const url = screen.getByLabelText<HTMLInputElement>("Link to the box").value
+  await follow("Close the lid")
+  await user.type(screen.getByLabelText("Who's it for?"), "Willow")
+  await user.type(screen.getByLabelText("Who's it from?"), "Amani")
+  await user.type(screen.getByLabelText("A note under the lid"), "Eat Mars first")
+  await user.click(screen.getByRole("radio", { name: /By comet/ }))
+
+  await follow("Preview it")
+  expect(screen.getByText("This is what Willow'll see.")).toBeTruthy()
+  await user.click(screen.getByRole("button", { name: "Copy the link" }))
+  const url = await navigator.clipboard.readText()
   const code = url.split("#/for/")[1]
-  expect(decodeGift(code)).toEqual({ name: "Amani", slices: ["earth", "mars"] })
+  expect(decodeGift(code)).toEqual({
+    name: "Willow", from: "Amani", note: "Eat Mars first", ride: "comet", slices: ["earth", "mars", "mars"],
+  })
 
   await visit(`#/for/${code}`)
-  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Amani, you've got cake")
-  await userEvent.click(screen.getByRole("button", { name: "Open the box" }))
-  expect(screen.getByText(/^Two slices, cut from Earth and Mars/)).toBeTruthy()
+  expect(screen.queryByLabelText("Preview")).toBeNull()
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Willow, you've got cake")
+  expect(screen.queryByText("Eat Mars first")).toBeNull()
+  await press("Open the box")
+  expect(screen.getByText(/^Three slices, cut from Earth and Mars/)).toBeTruthy()
+  expect(screen.getByText("Eat Mars first")).toBeTruthy()
+})
+
+test("a box can't be sent with fewer than three slices, even by its address", async () => {
+  render(<App />)
+  await visit("#/box/send")
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Your box")
+  await visit("#/box/preview")
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Your box")
 })
 
 test("a box holds six, and a slice can come out again", async () => {
   render(<App />)
   await visit("#/venus")
-  for (let i = 0; i < 6; i++) await userEvent.click(screen.getByRole("button", { name: "Add a slice" }))
+  for (let i = 0; i < 6; i++) await press("Add a slice")
   expect(screen.getByRole("link", { name: "Open your full box" })).toBeTruthy()
   await visit("#/box")
-  await userEvent.click(screen.getByRole("button", { name: "Take out slice 6, Venus" }))
-  expect(screen.getByRole("link", { name: "Pick a cake for place 6" })).toBeTruthy()
+  expect(screen.queryByRole("button", { name: "Add Venus" })).toBeNull()
+  await press("Take out slice 6, Venus")
+  expect(blanks()).toBe(0)
+  expect(screen.getByRole("button", { name: "Add Venus" })).toBeTruthy()
 })
 
 test("a layer page tells its story and leads back to the cake", async () => {
@@ -91,20 +120,27 @@ test("an agent can find every control and pack a box", async () => {
   expect(add.ok, add.error?.message).toBe(true)
 
   await visit("#/box")
-  expect(named()).toEqual(
-    expect.arrayContaining(["Whose name goes on the lid?", "Close the lid", "Take out slice 1, Saturn", "Pick a cake for place 2"]),
+  expect(named()).toEqual(expect.arrayContaining(["Take out slice 1, Saturn", "Pick a cake for place 2", "Add Jupiter"]))
+  const fill = await act(() =>
+    agent.act({ steps: [{ ref: "Add Jupiter", action: "press" }, { ref: "Add Earth", action: "press" }] }),
   )
-  const close = await act(() =>
+  expect(fill.ok, fill.error?.message).toBe(true)
+  expect(named()).toContain("Close the lid")
+
+  await visit("#/box/send")
+  const write = await act(() =>
     agent.act({
       steps: [
-        { ref: "Whose name goes on the lid?", action: "setValue", args: ["Baraka"] },
-        { ref: "Close the lid", action: "press" },
+        { ref: "Who's it for?", action: "setValue", args: ["Baraka"] },
+        { ref: "A note under the lid", action: "setValue", args: ["Happy birthday"] },
+        { ref: "How should it get there?", action: "setValue", args: ["parachute"] },
       ],
     }),
   )
-  expect(close.ok, close.error?.message).toBe(true)
-  expect(named()).toEqual(expect.arrayContaining(["Copy the link", "Take the lid off"]))
+  expect(write.ok, write.error?.message).toBe(true)
+  expect(screen.getByText("For Baraka")).toBeTruthy()
+  expect(named()).toEqual(expect.arrayContaining(["Copy the link", "Preview it", "Take the lid off"]))
 
-  await visit(`#/for/${encodeGift({ name: "Baraka", slices: ["saturn"] })}`)
-  expect(named()).toContain("Open the box")
+  await visit("#/box/preview")
+  expect(named()).toEqual(expect.arrayContaining(["Open the box", "Replay", "Change it"]))
 })

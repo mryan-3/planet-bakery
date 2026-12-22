@@ -57,7 +57,11 @@ inline void setup(){Rng g(11);using namespace cfg;
     for(int i=1;i<=14;i++){float t=i/14.f;V p=out(SHELF-t*k[1]);float r=k[2]*(mixf(1.15f,.55f,sstep(0,.65f,t))+.72f*sstep(.72f,1,t));caps.push_back({pv,p,pr,r});pv=p;pr=r;}}
   extras(g);
 }
-inline Look look(int m,V p,V&n){
+inline Look look(int m,V p,V&n,int tint=0){
+#ifdef RIDE
+  return rideLook(m,p,n,tint);
+#endif
+  (void)tint;
 #ifdef SUN
   return sunLook(m,p,n);
 #endif

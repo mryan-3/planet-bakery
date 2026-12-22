@@ -42,7 +42,7 @@ const App = () => {
     <main
       ref={stage}
       data-look={look}
-      className={`relative overflow-clip text-ink ${fixed && size.fits ? "touch-pinch-zoom" : ""}`}
+      className={`relative overflow-clip text-ink ${fixed && size.fits ? "touch-pinch-zoom" : ""} ${fixed ? "" : "flex flex-col"}`}
       style={{ ...scene.vars, minHeight: size.h, height: fixed ? size.h : undefined }}
     >
       <Rings canvas={canvas} />

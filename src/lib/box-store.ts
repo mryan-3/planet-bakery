@@ -1,12 +1,16 @@
 import { useSyncExternalStore } from "react"
 import { isPlanetId, type PlanetId } from "../data/planets"
-import { boxSize, nameLimit } from "./gift-link"
+import { isRideId, type RideId } from "../data/rides"
+import { boxLimit, nameLimit, noteLimit, type Gift } from "./gift-link"
 
 type Slice = { id: number; planet: PlanetId }
-type Box = { name: string; slices: Slice[] }
+type Card = { name: string; from: string; note: string; ride: RideId }
+type Box = Card & { slices: Slice[] }
 
 const key = "planet-bakery-box"
-const empty: Box = { name: "", slices: [] }
+const empty: Box = { name: "", from: "", note: "", ride: "rover", slices: [] }
+
+const words = (value: unknown, limit: number) => (typeof value === "string" ? value.slice(0, limit) : "")
 
 const load = (): Box => {
   try {
@@ -14,8 +18,11 @@ const load = (): Box => {
     if (!saved || !Array.isArray(saved.slices)) return empty
     const kept = saved.slices.filter((slice: unknown) => typeof slice === "string" && isPlanetId(slice))
     return {
-      name: String(saved.name ?? "").slice(0, nameLimit),
-      slices: kept.slice(0, boxSize).map((planet: PlanetId, id: number) => ({ id, planet })),
+      name: words(saved.name, nameLimit),
+      from: words(saved.from, nameLimit),
+      note: words(saved.note, noteLimit),
+      ride: isRideId(saved.ride) ? saved.ride : empty.ride,
+      slices: kept.slice(0, boxLimit).map((planet: PlanetId, id: number) => ({ id, planet })),
     }
   } catch {
     return empty
@@ -26,10 +33,12 @@ let box = load()
 let nextId = box.slices.length
 const listeners = new Set<() => void>()
 
+const giftOf = ({ slices, ...card }: Box): Gift => ({ ...card, slices: slices.map((slice) => slice.planet) })
+
 const save = (next: Box) => {
   box = next
   try {
-    localStorage.setItem(key, JSON.stringify({ name: box.name, slices: box.slices.map((slice) => slice.planet) }))
+    localStorage.setItem(key, JSON.stringify(giftOf(box)))
   } catch {
     // Private windows can refuse storage; the box still works until the tab closes.
   }
@@ -37,12 +46,12 @@ const save = (next: Box) => {
 }
 
 const addSlice = (planet: PlanetId) => {
-  if (box.slices.length >= boxSize) return false
+  if (box.slices.length >= boxLimit) return false
   save({ ...box, slices: [...box.slices, { id: nextId++, planet }] })
   return true
 }
 const removeSlice = (id: number) => save({ ...box, slices: box.slices.filter((slice) => slice.id !== id) })
-const setName = (name: string) => save({ ...box, name: name.slice(0, nameLimit) })
+const writeCard = (card: Partial<Card>) => save({ ...box, ...card })
 
 const subscribe = (notify: () => void) => {
   listeners.add(notify)
@@ -50,5 +59,5 @@ const subscribe = (notify: () => void) => {
 }
 const useBox = () => useSyncExternalStore(subscribe, () => box)
 
-export { addSlice, removeSlice, setName, useBox }
+export { addSlice, giftOf, removeSlice, useBox, writeCard }
 export type { Slice }

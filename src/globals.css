@@ -62,6 +62,7 @@
   --text-planet: var(--planet-size);
   --text-hero: max(2.625rem, calc(92px * var(--s)));
   --text-heading: max(3rem, calc(104px * var(--s)));
+  --text-greeting: max(3rem, calc(80px * var(--s)));
   --text-layer: max(2.75rem, calc(84px * var(--s)));
   --text-layer-long: max(2.75rem, calc(66px * var(--s)));
   --text-lead: max(1.125rem, calc(22px * var(--s)));
@@ -77,19 +78,51 @@
   --spacing-gutter: max(1.25rem, calc(64px * var(--s)));
   --spacing-copy: max(18.5rem, calc(352px * var(--s)));
   --spacing-panel: calc(560px * var(--s));
-  --spacing-words: min(27rem, calc(440px * var(--s)));
-  --spacing-tray: calc(776px * var(--s));
+  --spacing-tray: calc(720px * var(--s));
+  --spacing-pair: calc(1480px * var(--s));
+  --spacing-tray-two: calc(520px * var(--s));
+  --spacing-between: calc(64px * var(--s));
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-travel: cubic-bezier(0.65, 0, 0.15, 1);
+  --ease-tow: cubic-bezier(0.3, 0.1, 0.3, 1);
   --ease-lid: cubic-bezier(0.32, 0.72, 0, 1);
 
   --animate-rise: rise 500ms var(--ease-out) backwards;
+  --animate-roll-in: roll-in 2200ms var(--ease-tow) both;
+  --animate-rover: rover 3400ms linear both;
+  --animate-swoop-in: swoop-in 900ms var(--ease-out) 350ms both;
+  --animate-comet: comet 1300ms cubic-bezier(0.4, 0, 0.6, 1) both;
+  --animate-float-in: float-in 2600ms cubic-bezier(0.3, 0.3, 0.4, 1) both;
+  --animate-canopy: canopy 3600ms ease-out both;
   --animate-settle: settle 420ms var(--ease-out) backwards;
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes settle { from { opacity: 0; transform: translateY(-18px) scale(0.94) rotate(-5deg); } }
+@keyframes roll-in { from { translate: calc(110vw + 14rem) 0; } }
+@keyframes rover {
+  0% { translate: calc(110vw + 14rem) 0; animation-timing-function: var(--ease-tow); }
+  64.7% { translate: 0 0; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); }
+  100% { translate: -120vw 0; }
+}
+@keyframes swoop-in {
+  0% { translate: 90vw -80vh; scale: 0.35; rotate: 14deg; }
+  78% { translate: 0 0; scale: 1.03 0.96; rotate: 0deg; }
+  100% { translate: 0 0; scale: 1; }
+}
+@keyframes comet { from { translate: 80vw -95vh; } to { translate: -150vw 95vh; } }
+@keyframes float-in {
+  0% { translate: 0 -130vh; rotate: -5deg; }
+  30% { rotate: 4deg; }
+  58% { rotate: -2.5deg; }
+  82% { rotate: 1deg; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+@keyframes canopy {
+  0%, 72% { opacity: 1; translate: 0 0; rotate: 0deg; }
+  100% { opacity: 0; translate: 30vw -40vh; rotate: 24deg; }
+}
 @keyframes fade { from { opacity: 0; } }
 
 @layer base {

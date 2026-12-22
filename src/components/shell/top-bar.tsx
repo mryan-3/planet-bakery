@@ -33,7 +33,7 @@ const TopBar = ({ route }: { route: Route }) => {
           Your box ({slices.length})
         </BarLink>
       )}
-      {route.place === "box" && (
+      {route.place === "box" && route.step !== "preview" && (
         <BarLink href="#/">
           Back<span className="hidden wide:inline">&nbsp;to the cakes</span>
         </BarLink>

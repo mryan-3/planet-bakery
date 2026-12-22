@@ -1,42 +1,26 @@
 import { useState } from "react"
-import { useBox } from "../../lib/box-store"
-import { boxSize } from "../../lib/gift-link"
-import { BoxLayout } from "./box-layout"
-import { CakeBox } from "./cake-box"
-import { EmptySlot } from "./empty-slot"
-import { FillBox } from "./fill-box"
-import { RemoveSlice } from "./remove-slice"
+import { giftOf, useBox } from "../../lib/box-store"
+import { boxLeast } from "../../lib/gift-link"
+import { GiftView } from "../gift/gift-view"
+import { PackBox } from "./pack-box"
+import { PreviewBar } from "./preview-bar"
 import { SendBox } from "./send-box"
-import { Slot } from "./slot"
 
-const BoxView = () => {
-  const { name, slices } = useBox()
-  const [closed, setClosed] = useState(false)
-  const spare = Array.from({ length: boxSize - slices.length }, (_, i) => slices.length + i + 1)
+const BoxView = ({ step }: { step: "pack" | "send" | "preview" }) => {
+  const box = useBox()
+  const [round, setRound] = useState(0)
+  const gift = giftOf(box)
 
-  return (
-    <BoxLayout
-      words={
-        closed ? (
-          <SendBox gift={{ name, slices: slices.map((slice) => slice.planet) }} onOpen={() => setClosed(false)} />
-        ) : (
-          <FillBox name={name} count={slices.length} onClose={() => setClosed(true)} />
-        )
-      }
-      box={
-        <CakeBox name={name} closed={closed}>
-          {slices.map((slice, i) => (
-            <Slot key={slice.id} planet={slice.planet}>
-              <RemoveSlice slice={slice} place={i + 1} />
-            </Slot>
-          ))}
-          {spare.map((place) => (
-            <EmptySlot key={place} place={place} />
-          ))}
-        </CakeBox>
-      }
-    />
-  )
+  if (step === "preview" && box.slices.length >= boxLeast) {
+    return (
+      <>
+        <GiftView key={round} gift={gift} />
+        <PreviewBar gift={gift} onReplay={() => setRound(round + 1)} />
+      </>
+    )
+  }
+  if (step !== "pack" && box.slices.length >= boxLeast) return <SendBox gift={gift} />
+  return <PackBox slices={box.slices} name={box.name} from={box.from} />
 }
 
 export { BoxView }

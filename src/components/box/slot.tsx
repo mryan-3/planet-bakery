@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import type { PlanetId } from "../../data/planets"
 
-type SlotProps = { planet: PlanetId; order?: number; captioned?: boolean; children: ReactNode }
+type SlotProps = { planet: PlanetId; order?: number; captioned?: boolean; children?: ReactNode }
 
 const Slot = ({ planet, order = 0, captioned, children }: SlotProps) => (
   <li

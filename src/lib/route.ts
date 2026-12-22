@@ -4,14 +4,14 @@ import { isPlanetId, planets, type PlanetId } from "../data/planets"
 type Route =
   | { place: "table" }
   | { place: "planet"; planet: PlanetId; layer: number | null }
-  | { place: "box" }
+  | { place: "box"; step: "pack" | "send" | "preview" }
   | { place: "gift"; code: string }
 
 const table: Route = { place: "table" }
 
 const parseRoute = (hash: string): Route => {
   const [first = "", second = ""] = hash.replace(/^#\/?/, "").split("/")
-  if (first === "box") return { place: "box" }
+  if (first === "box") return { place: "box", step: second === "send" || second === "preview" ? second : "pack" }
   if (first === "for") return { place: "gift", code: second }
   if (!isPlanetId(first)) return table
   const layer = planets[first].layers.findIndex((entry) => entry.slug === second)

@@ -8,7 +8,7 @@ import { TableView } from "../table/table-view"
 
 const CurrentView = ({ route }: { route: Route }) => {
   if (route.place === "table") return <TableView />
-  if (route.place === "box") return <BoxView />
+  if (route.place === "box") return <BoxView step={route.step} />
   if (route.place === "planet") return <PlanetView key={route.planet} planet={route.planet} layer={route.layer} />
   const gift = decodeGift(route.code)
   return gift ? <GiftView key={route.code} gift={gift} /> : <LostBox />

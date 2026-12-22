@@ -1,4 +1,4 @@
-// Renders one planet cake to a see-through image: <program> out.pam width samples detail
+// Renders one planet cake, or a ride from rides/, to a see-through image: <program> out.pam width samples detail
 // The width is for an Earth-sized picture; Saturn comes out wider, at the same scale.
 #include "cake.h"
 #include "mesh.h"
@@ -47,7 +47,7 @@ Out path(V o,V d,Rng&g){Out R;V T(1),L;int med=-1;bool spec=true;float lastPdf=0
       if(g.f()<F){d=norm(d+nn*(2*c));if(dot(d,in?ng:-ng)<=0)d=norm(d-(in?ng:-ng)*(2*dot(d,in?ng:-ng)));}else{float ct=sqrtf(std::max(0.f,1-eta*eta*(1-c*c)));d=norm(d*eta+nn*(eta*c-ct));med=in?t.mat:-1;}
       o=p+d*2e-5f;spec=true;continue;}
     if(dot(ng,d)>0){ng=-ng;n=-n;}
-    bool sl=t.xf&1;V pl=sl?worldToSlice(p):p,nl=sl?cfg::SLICE_ROT.tmul(n):n;Look k=look(t.mat,pl,nl);n=sl?cfg::SLICE_ROT*nl:nl;V wo=-d;if(dot(n,wo)<.02f)n=norm(n+wo*(.03f-dot(n,wo)));
+    bool sl=t.xf&1;V pl=sl?worldToSlice(p):p,nl=sl?cfg::SLICE_ROT.tmul(n):n;Look k=look(t.mat,pl,nl,t.xf>>2);n=sl?cfg::SLICE_ROT*nl:nl;V wo=-d;if(dot(n,wo)<.02f)n=norm(n+wo*(.03f-dot(n,wo)));
     if(first){R.alb=k.col;R.nor=n;first=false;}
     Bs B{n,wo,k.col,std::max(.002f,k.rough*k.rough),k.spec,0};float F=std::min(1.f,k.spec*schlick(dot(n,wo)));float lum=maxc(k.col);B.ps=clampf(F/(F+(1-F)*lum),.08f,.9f);if(k.spec<=0)B.ps=0;
     V q=p+ng*3e-5f;
@@ -68,6 +68,8 @@ int main(int ac,char**av){const char*out=ac>1?av[1]:"o.pam";int W=ac>2?atoi(av[2
   load();setup();envInit();say("recipe ready");
 #ifdef SUN
   H=W;addMesh("pastry",pastry,V(-1.12f,-1.12f,-.2f),V(1.12f,1.12f,.2f),h,CRUMB);addMesh("curd",curd,V(-.95f,-.95f,-.13f),V(.95f,.95f,.07f),h,CARAMEL);addMesh("meringue",meringue,V(-1.12f,-1.12f,-.12f),V(1.12f,1.12f,.36f),h,CREAM);
+#elif defined(RIDE)
+  rideMeshes(h);
 #else
   if(!onlySlice)addMesh("cake",[](V p){return cakeSolid(p,false);},V(-1.09f),V(1.09f),h,CAKE);
   addMesh("slice",[](V p){return cakeSolid(p,true);},V(-.35f,-.1f,-.3f),V(1.09f,1.09f,1.09f),h,CAKE,1,&cfg::SLICE_ROT,cfg::SLICE_AT);
