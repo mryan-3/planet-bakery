@@ -1,0 +1,89 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+
+export topBar = frame {
+  width: 1312px,
+  height: 52px,
+  children: [wordmark, places, box],
+
+  wordmark = text {
+    left: 0px,
+    top: 8px,
+    fill: colors.earth.ink,
+    contents: "Planet Bakery",
+    font-size: 30,
+    font-family: "Bagel Fat One"
+  }
+
+  places = frame {
+    doc: "The way round the table, in order from the Sun. The page you are on is underlined.",
+    left: 346px,
+    top: 0px,
+    width: 620px,
+    height: 52px,
+    layout: {
+      stack: {justify-content: .center, align-items: .center, item-gap: 32px}
+    },
+    children: [table, venus, earth, mars, jupiter, saturn],
+
+    table = text {
+      fill: colors.earth.ink,
+      contents: "The table",
+      font-size: 20,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold"
+    }
+
+    venus = text {
+      fill: colors.earth.ink,
+      contents: "Venus",
+      font-size: 20,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold"
+    }
+
+    jupiter = text {
+      fill: colors.earth.ink,
+      contents: "Jupiter",
+      font-size: 20,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold"
+    }
+
+    earth = text {
+      fill: colors.earth.ink,
+      contents: "Earth",
+      font-size: 20,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold"
+    }
+
+    mars = text {
+      fill: colors.earth.ink,
+      contents: "Mars",
+      font-size: 20,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold"
+    }
+
+    saturn = text {
+      fill: colors.earth.ink,
+      contents: "Saturn",
+      font-size: 20,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold"
+    }
+  }
+
+  box = text {
+    top: 12px,
+    right: 0px,
+    fill: colors.earth.ink,
+    contents: "Your box (4)",
+    font-size: 20,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold"
+  }
+}

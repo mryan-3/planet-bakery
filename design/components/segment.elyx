@@ -1,0 +1,29 @@
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+
+export segment = frame {
+  doc: "One layer of the cake. Its width is the layer's real share of the planet. Tap to dive in.",
+  width: 300px,
+  height: 104px,
+  layout: {stack: {direction: .column, justify-content: .center, item-gap: 2px}},
+  fill: colors.layers.caramel,
+  padding: [0px, 20px],
+  children: [flavour, real],
+
+  flavour = text {
+    fill: colors.base.white,
+    contents: "Runny caramel",
+    font-size: 20,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold"
+  }
+
+  real = text {
+    fill: colors.base.white,
+    contents: "Outer core",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium"
+  }
+}

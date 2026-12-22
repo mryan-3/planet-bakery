@@ -1,0 +1,37 @@
+use "resources/fonts/BagelFatOne.ttf"
+
+import "tokens/colors.elyx" as colors
+
+export flag = frame {
+  doc: "The little paper flag a bakery sticks in a cake. It names the planet.",
+  width: 120px,
+  height: 84px,
+  children: [stick, paper],
+
+  stick = frame {
+    left: 0px,
+    top: 0px,
+    width: 4px,
+    height: 84px,
+    fill: colors.layers.praline,
+    corner-radius: 2px
+  }
+
+  paper = frame {
+    left: 4px,
+    top: 4px,
+    height: 38px,
+    layout: {stack: {align-items: .center}},
+    fill: colors.base.white,
+    corner-radius: [0px, 6px, 6px, 0px],
+    padding: [0px, 14px],
+    children: name,
+
+    name = text {
+      fill: colors.earth.title,
+      contents: "Earth",
+      font-size: 22,
+      font-family: "Bagel Fat One"
+    }
+  }
+}

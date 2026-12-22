@@ -1,0 +1,56 @@
+import "tokens/colors.elyx" as colors
+import "resources/assets/slices/earth.png" as earthSlice
+import "resources/assets/icons/close.svg" as closeIcon
+import "resources/assets/icons/plus.svg" as plusIcon
+
+export slot = frame {
+  doc: "One place in the box. A slice drops in when you add it; the cross takes it out again.",
+  width: 232px,
+  height: 262px,
+  fill: colors.earth.ground,
+  corner-radius: 12px,
+  children: [slice, remove],
+
+  slice = frame {
+    left: 36px,
+    top: 18px,
+    width: 160px,
+    height: 226px,
+    fill: {image: {ref: earthSlice, sizing: .fit}}
+  }
+
+  remove = frame {
+    top: 4px,
+    right: 4px,
+    width: 44px,
+    height: 44px,
+    children: cross,
+
+    cross = asset {
+      left: 12px,
+      top: 12px,
+      width: 20px,
+      height: 20px,
+      fill: colors.earth.ink,
+      contents: closeIcon
+    }
+  }
+}
+
+export emptySlot = frame {
+  doc: "An empty place. Tapping it goes back to the cakes to pick a slice.",
+  left: 300px,
+  width: 232px,
+  height: 262px,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  fill: opacity(colors.earth.ink, 9%),
+  corner-radius: 12px,
+  children: plus,
+
+  plus = asset {
+    width: 32px,
+    height: 32px,
+    fill: colors.earth.ink,
+    contents: plusIcon
+  }
+}

@@ -1,0 +1,240 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/button.elyx" as buttons
+import "components/segment.elyx" as segments
+import "components/flag.elyx" as flags
+import "resources/assets/planets/sun.png" as sunTart
+import "resources/assets/planets/earth.png" as earthCake
+import "resources/assets/planets/venus.png" as venusCake
+import "resources/assets/planets/mars.png" as marsCake
+import "resources/assets/art/ring-earth.svg" as ringArt
+
+export earthScreen = frame {
+  doc: "Earth's own ring, close up. The Sun and the inner planets are on the left, smaller the further out you go. The next planet out waits on the right.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.earth.ground,
+  overflow: .clip,
+  children: [
+    ring,
+    sun,
+    venus,
+    venusName,
+    next,
+    nextFlag,
+    title,
+    cake,
+    bar,
+    copy,
+    note,
+    coreSample
+  ],
+
+  ring = frame {
+    left: 0px,
+    top: 0px,
+    width: 1440px,
+    height: 796px,
+    fill: {image: {ref: ringArt, sizing: .stretch}}
+  }
+
+  sun = frame {
+    left: -246px,
+    top: 212px,
+    width: 372px,
+    height: 372px,
+    fill: {image: {ref: sunTart, sizing: .fit}}
+  }
+
+  venus = frame {
+    left: 92px,
+    top: 484px,
+    width: 84px,
+    height: 76px,
+    fill: {image: {ref: venusCake, sizing: .fit}}
+  }
+
+  venusName = text {
+    left: 81.2198px,
+    top: 560px,
+    width: 90px,
+    fill: colors.earth.ink,
+    contents: "Venus",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "SemiBold",
+    align: .center
+  }
+
+  next = frame {
+    left: 1318px,
+    top: 397px,
+    width: 300px,
+    height: 273px,
+    fill: {image: {ref: marsCake, sizing: .fit}}
+  }
+
+  nextFlag = frame : flags.flag {
+    left: 1340px,
+    top: 406px,
+
+    paper {
+      name {
+        fill[0].color: colors.mars.title,
+        contents: "Mars"
+      }
+    }
+  }
+
+  title = text {
+    left: 222px,
+    top: 104px,
+    fill: colors.earth.title,
+    contents: "Earth",
+    font-size: 196,
+    font-family: "Bagel Fat One",
+    line-height: 1
+  }
+
+  cake = frame {
+    left: 575px,
+    top: 62px,
+    width: 745px,
+    height: 677px,
+    fill: {image: {ref: earthCake, sizing: .fit}}
+  }
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 28px,
+
+    places {
+      earth {
+        underline: .single
+      }
+    }
+  }
+
+  copy = frame {
+    left: 230px,
+    top: 352px,
+    width: 352px,
+    layout: {stack: {direction: .column, item-gap: 20px}},
+    children: [about, serves, add],
+
+    about = text {
+      width: 100%,
+      fill: colors.earth.ink,
+      contents: "Caramel sponge under a thin chocolate crust, with a runny caramel middle that never sits still.",
+      font-size: 22,
+      font-family: "Hanken Grotesk",
+      font-style: "Medium",
+      line-height: 1.35
+    }
+
+    serves = text {
+      fill: colors.earth.ink,
+      contents: "Serves 8 billion.",
+      font-size: 22,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold"
+    }
+
+    add = frame : buttons.button {}
+  }
+
+  note = text {
+    left: 64px,
+    top: 728px,
+    width: 540px,
+    fill: colors.earth.ink,
+    contents: "From crust to centre. Every layer is as thick as the real one, except the crust. We cheated so you could see it.",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.35
+  }
+
+  coreSample = frame {
+    left: 0px,
+    top: 796px,
+    width: 1440px,
+    height: 104px,
+    layout: {stack: {}},
+    children: [layer1, layer2, layer3, layer4, layer5],
+
+    layer1 = frame : segments.segment {
+      width: 28px,
+      padding-left: 0px,
+      padding-right: 0px,
+      fill[0].color: colors.layers.chocolate,
+
+      real {
+        contents: ""
+      }
+
+      flavour {
+        contents: ""
+      }
+    }
+
+    layer2 = frame : segments.segment {
+      width: 146px,
+      fill[0].color: colors.layers.vanilla,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Upper mantle"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Vanilla"
+      }
+    }
+
+    layer3 = frame : segments.segment {
+      width: 494px,
+      fill[0].color: colors.layers.caramel-sponge,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Lower mantle"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Caramel sponge"
+      }
+    }
+
+    layer4 = frame : segments.segment {
+      width: 501px,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Outer core, liquid metal"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate
+      }
+    }
+
+    layer5 = frame : segments.segment {
+      width: 271px,
+      fill[0].color: colors.layers.toffee,
+
+      real {
+        contents: "Inner core, solid metal"
+      }
+
+      flavour {
+        contents: "Hard toffee"
+      }
+    }
+  }
+}

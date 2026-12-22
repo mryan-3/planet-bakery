@@ -1,0 +1,20 @@
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+
+export button = frame {
+  height: 60px,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  fill: colors.earth.ink,
+  corner-radius: 30px,
+  padding: [0px, 30px],
+  children: label,
+
+  label = text {
+    fill: colors.base.white,
+    contents: "Add a slice",
+    font-size: 20,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold"
+  }
+}

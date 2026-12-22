@@ -1,0 +1,239 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/flag.elyx" as flags
+import "components/doily.elyx" as doilies
+import "resources/assets/planets/sun.png" as sunTart
+import "resources/assets/planets/earth.png" as earthCake
+import "resources/assets/planets/venus.png" as venusCake
+import "resources/assets/planets/jupiter.png" as jupiterCake
+import "resources/assets/planets/mars.png" as marsCake
+import "resources/assets/planets/saturn.png" as saturnCake
+import "resources/assets/art/table.svg" as tableArt
+
+export tableScreen = frame {
+  doc: "The way in. The Sun is the oven and the planets sit round it in their real order, hot colours close, cold colours far. Click a cake to go to its ring.",
+  width: 1440px,
+  height: 900px,
+  fill: {image: {ref: tableArt, sizing: .stretch}},
+  overflow: .clip,
+  children: [
+    sun,
+    title,
+    about,
+    neptune,
+    uranus,
+    mercury,
+    mercuryName,
+    saturn,
+    saturnFlag,
+    jupiter,
+    jupiterFlag,
+    mars,
+    marsFlag,
+    earth,
+    earthFlag,
+    venus,
+    venusFlag,
+    bar
+  ],
+
+  sun = frame {
+    left: 458px,
+    top: 698px,
+    width: 524px,
+    height: 524px,
+    fill: {image: {ref: sunTart, sizing: .fit}}
+  }
+
+  title = text {
+    left: 64px,
+    top: 96px,
+    width: 520px,
+    fill: colors.earth.ink,
+    contents: "Baked by the Sun",
+    font-size: 92,
+    font-family: "Bagel Fat One",
+    line-height: 0.95
+  }
+
+  about = text {
+    left: 1010px,
+    top: 112px,
+    width: 366px,
+    fill: colors.earth.ink,
+    contents: "Eight planets on one table, in their real order. Five are out of the oven. The rest are still baking.",
+    font-size: 22,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.35
+  }
+
+  earth = frame {
+    left: 376px,
+    top: 481px,
+    width: 300px,
+    height: 273px,
+    fill: {image: {ref: earthCake, sizing: .fit}}
+  }
+
+  earthFlag = frame : flags.flag {
+    left: 452px,
+    top: 499px
+  }
+
+  mars = frame {
+    left: 903px,
+    top: 396px,
+    width: 260px,
+    height: 236px,
+    fill: {image: {ref: marsCake, sizing: .fit}}
+  }
+
+  marsFlag = frame : flags.flag {
+    left: 968px,
+    top: 403px,
+
+    paper {
+      name {
+        fill[0].color: colors.mars.title,
+        contents: "Mars"
+      }
+    }
+  }
+
+  saturn = frame {
+    left: 430px,
+    top: 109px,
+    width: 430px,
+    height: 275px,
+    fill: {image: {ref: saturnCake, sizing: .fit}}
+  }
+
+  saturnFlag = frame : flags.flag {
+    left: 594px,
+    top: 110px,
+
+    paper {
+      name {
+        fill[0].color: colors.saturn.title,
+        contents: "Saturn"
+      }
+    }
+  }
+
+  venus = frame {
+    left: 910px,
+    top: 690px,
+    width: 190px,
+    height: 173px,
+    fill: {image: {ref: venusCake, sizing: .fit}}
+  }
+
+  venusFlag = frame : flags.flag {
+    left: 959px,
+    top: 681px,
+
+    paper {
+      name {
+        fill[0].color: colors.venus.title,
+        contents: "Venus"
+      }
+    }
+  }
+
+  jupiter = frame {
+    left: 20px,
+    top: 593px,
+    width: 350px,
+    height: 318px,
+    fill: {image: {ref: jupiterCake, sizing: .fit}}
+  }
+
+  jupiterFlag = frame : flags.flag {
+    left: 111px,
+    top: 620px,
+
+    paper {
+      name {
+        fill[0].color: colors.jupiter.title,
+        contents: "Jupiter"
+      }
+    }
+  }
+
+  mercury = frame : doilies.doily {
+    left: 474px,
+    top: 820px,
+    width: 40px,
+    height: 40px,
+
+    paper {
+      width: 40px,
+      height: 40px
+    }
+
+    name {
+      display: .none
+    }
+  }
+
+  uranus = frame : doilies.doily {
+    left: 1289px,
+    top: 387px,
+    width: 84px,
+    height: 110px,
+
+    name {
+      left: -33px,
+      top: 86px,
+      contents: "Uranus"
+    }
+
+    paper {
+      width: 84px,
+      height: 84px
+    }
+  }
+
+  neptune = frame : doilies.doily {
+    left: 13px,
+    top: 275px,
+    width: 84px,
+    height: 110px,
+
+    name {
+      left: -33px,
+      top: 86px,
+      contents: "Neptune"
+    }
+
+    paper {
+      width: 84px,
+      height: 84px
+    }
+  }
+
+  mercuryName = text {
+    left: 402px,
+    top: 830px,
+    fill: colors.earth.ink,
+    contents: "Mercury",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "SemiBold"
+  }
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 28px,
+
+    places {
+      table {
+        underline: .single
+      }
+    }
+  }
+}

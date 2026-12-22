@@ -1,0 +1,57 @@
+// Every planet page takes its colours from its own cake.
+export base = tokens {
+  white: .white,
+  canvas: #d9dce0
+}
+
+export earth = tokens {
+  ground: #ffc93c,
+  ink: #12296b,
+  title: #1446b8
+}
+
+export venus = tokens {
+  ground: #ffae33,
+  ink: #4a1d06,
+  title: #9c2f00
+}
+
+export jupiter = tokens {
+  ground: #f9cfc4,
+  ink: #3f1712,
+  title: #9e1220
+}
+
+export mars = tokens {
+  ground: #ffbda6,
+  ink: #4a1010,
+  title: #b01e1e
+}
+
+export saturn = tokens {
+  ground: #a3d0f7,
+  ink: #430b36,
+  title: #7a1262
+}
+
+export layers = tokens {
+  chocolate: #3b1d12,
+  vanilla: #f3d28c,
+  caramel-sponge: #e0a45a,
+  caramel: #d97a12,
+  ginger: #e3a652,
+  lime: #b9cc45,
+  burnt-sugar: #5e2408,
+  mocha: #C3935F,
+  chocolate-sponge: #4b2716,
+  cherry-jam: #a80f1f,
+  white-truffle: #ebd3b0,
+  toffee: #7e2f10,
+  red-velvet: #b52420,
+  molten-chocolate: #4a2113,
+  cherry: #e0211b,
+  buttercream: #f6c78f,
+  vanilla-airy: #f7e7b4,
+  blackcurrant: #6e1158,
+  praline: #7b4420
+}

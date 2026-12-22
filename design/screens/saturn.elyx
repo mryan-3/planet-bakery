@@ -1,0 +1,270 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/button.elyx" as buttons
+import "components/segment.elyx" as segments
+import "components/doily.elyx" as doilies
+import "resources/assets/planets/sun.png" as sunTart
+import "resources/assets/planets/earth.png" as earthCake
+import "resources/assets/planets/jupiter.png" as jupiterCake
+import "resources/assets/planets/mars.png" as marsCake
+import "resources/assets/planets/saturn.png" as saturnCake
+import "resources/assets/art/ring-saturn.svg" as ringArt
+
+export saturnScreen = frame {
+  doc: "Saturn's own ring, close up. The Sun and the inner planets are on the left, smaller the further out you go. The next planet out waits on the right.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.saturn.ground,
+  overflow: .clip,
+  children: [
+    ring,
+    sun,
+    earth,
+    mars,
+    jupiter,
+    next,
+    nextName,
+    title,
+    cake,
+    bar,
+    copy,
+    note,
+    coreSample
+  ],
+
+  ring = frame {
+    left: 0px,
+    top: 0px,
+    width: 1440px,
+    height: 796px,
+    fill: {image: {ref: ringArt, sizing: .stretch}}
+  }
+
+  sun = frame {
+    left: -128px,
+    top: 330px,
+    width: 136px,
+    height: 136px,
+    fill: {image: {ref: sunTart, sizing: .fit}}
+  }
+
+  earth = frame {
+    left: 15px,
+    top: 425px,
+    width: 48px,
+    height: 44px,
+    fill: {image: {ref: earthCake, sizing: .fit}}
+  }
+
+  mars = frame {
+    left: 40px,
+    top: 294px,
+    width: 54px,
+    height: 49px,
+    fill: {image: {ref: marsCake, sizing: .fit}}
+  }
+
+  jupiter = frame {
+    left: 34px,
+    top: 475px,
+    width: 112px,
+    height: 102px,
+    fill: {image: {ref: jupiterCake, sizing: .fit}}
+  }
+
+  next = frame : doilies.doily {
+    left: 1364px,
+    top: 500px,
+    width: 120px,
+    height: 120px,
+
+    paper {
+      width: 120px,
+      height: 120px
+    }
+
+    name {
+      display: .none
+    }
+  }
+
+  nextName = text {
+    left: 1374px,
+    top: 626px,
+    fill: colors.saturn.ink,
+    contents: "Uranus",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "SemiBold"
+  }
+
+  title = text {
+    left: 222px,
+    top: 104px,
+    fill: colors.saturn.title,
+    contents: "Saturn",
+    font-size: 176,
+    font-family: "Bagel Fat One",
+    line-height: 1
+  }
+
+  cake = frame {
+    left: 548px,
+    top: 82px,
+    width: 800px,
+    height: 511px,
+    fill: {image: {ref: saturnCake, sizing: .fit}}
+  }
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 28px,
+
+    box {
+      fill[0].color: colors.saturn.ink
+    }
+
+    places {
+      saturn {
+        fill[0].color: colors.saturn.ink,
+        underline: .single
+      }
+
+      jupiter {
+        fill[0].color: colors.saturn.ink
+      }
+
+      mars {
+        fill[0].color: colors.saturn.ink
+      }
+
+      earth {
+        fill[0].color: colors.saturn.ink
+      }
+
+      venus {
+        fill[0].color: colors.saturn.ink
+      }
+
+      table {
+        fill[0].color: colors.saturn.ink
+      }
+    }
+
+    wordmark {
+      fill[0].color: colors.saturn.ink
+    }
+  }
+
+  copy = frame {
+    left: 230px,
+    top: 352px,
+    width: 320px,
+    layout: {stack: {direction: .column, item-gap: 20px}},
+    children: [about, serves, add],
+
+    about = text {
+      width: 100%,
+      fill: colors.saturn.ink,
+      contents: "The lightest sponge we bake. Blackcurrant in the middle, buttercream combed into stripes, and rings of sugar.",
+      font-size: 22,
+      font-family: "Hanken Grotesk",
+      font-style: "Medium",
+      line-height: 1.35
+    }
+
+    serves = text {
+      fill: colors.saturn.ink,
+      contents: "Serves a few hundred moons.",
+      font-size: 22,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold"
+    }
+
+    add = frame : buttons.button {
+      fill[0].color: colors.saturn.ink
+    }
+  }
+
+  note = text {
+    left: 64px,
+    top: 728px,
+    width: 540px,
+    fill: colors.saturn.ink,
+    contents: "From clouds to centre. Saturn's real layers melt into each other, so these edges are our best guess.",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.35
+  }
+
+  coreSample = frame {
+    left: 0px,
+    top: 796px,
+    width: 1440px,
+    height: 104px,
+    layout: {stack: {}},
+    children: [layer1, layer2, layer3, layer4],
+
+    layer1 = frame : segments.segment {
+      width: 130px,
+      padding-left: 10px,
+      padding-right: 10px,
+      fill[0].color: colors.layers.buttercream,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Cloud tops"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Buttercream"
+      }
+    }
+
+    layer2 = frame : segments.segment {
+      width: 561px,
+      fill[0].color: colors.layers.vanilla-airy,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Hydrogen gas"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Airy vanilla"
+      }
+    }
+
+    layer3 = frame : segments.segment {
+      width: 446px,
+      fill[0].color: colors.layers.blackcurrant,
+
+      real {
+        contents: "Hydrogen squeezed into liquid metal"
+      }
+
+      flavour {
+        contents: "Blackcurrant"
+      }
+    }
+
+    layer4 = frame : segments.segment {
+      width: 303px,
+      fill[0].color: colors.layers.praline,
+
+      real {
+        contents: "Rock and ice, roughly"
+      }
+
+      flavour {
+        contents: "Praline"
+      }
+    }
+  }
+}

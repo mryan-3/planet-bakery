@@ -1,0 +1,270 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/button.elyx" as buttons
+import "components/segment.elyx" as segments
+import "components/flag.elyx" as flags
+import "resources/assets/planets/sun.png" as sunTart
+import "resources/assets/planets/earth.png" as earthCake
+import "resources/assets/planets/jupiter.png" as jupiterCake
+import "resources/assets/planets/mars.png" as marsCake
+import "resources/assets/planets/saturn.png" as saturnCake
+import "resources/assets/art/ring-jupiter.svg" as ringArt
+
+export jupiterScreen = frame {
+  doc: "Jupiter's own ring, close up. The Sun and the inner planets are on the left, smaller the further out you go. The next planet out waits on the right.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.jupiter.ground,
+  overflow: .clip,
+  children: [
+    ring,
+    sun,
+    earth,
+    mars,
+    next,
+    nextFlag,
+    title,
+    cake,
+    bar,
+    copy,
+    note,
+    coreSample
+  ],
+
+  ring = frame {
+    left: 0px,
+    top: 0px,
+    width: 1440px,
+    height: 796px,
+    fill: {image: {ref: ringArt, sizing: .stretch}}
+  }
+
+  sun = frame {
+    left: -158px,
+    top: 300px,
+    width: 197px,
+    height: 197px,
+    fill: {image: {ref: sunTart, sizing: .fit}}
+  }
+
+  earth = frame {
+    left: 34px,
+    top: 446px,
+    width: 70px,
+    height: 64px,
+    fill: {image: {ref: earthCake, sizing: .fit}}
+  }
+
+  mars = frame {
+    left: 84px,
+    top: 253px,
+    width: 72px,
+    height: 65px,
+    fill: {image: {ref: marsCake, sizing: .fit}}
+  }
+
+  next = frame {
+    left: 1240px,
+    top: 412px,
+    width: 420px,
+    height: 268px,
+    fill: {image: {ref: saturnCake, sizing: .fit}}
+  }
+
+  nextFlag = frame : flags.flag {
+    left: 1336px,
+    top: 406px,
+
+    paper {
+      name {
+        fill[0].color: colors.saturn.title,
+        contents: "Saturn"
+      }
+    }
+  }
+
+  title = text {
+    left: 222px,
+    top: 104px,
+    fill: colors.jupiter.title,
+    contents: "Jupiter",
+    font-size: 150,
+    font-family: "Bagel Fat One",
+    line-height: 1
+  }
+
+  cake = frame {
+    left: 575px,
+    top: 62px,
+    width: 745px,
+    height: 677px,
+    fill: {image: {ref: jupiterCake, sizing: .fit}}
+  }
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 28px,
+
+    box {
+      fill[0].color: colors.jupiter.ink
+    }
+
+    places {
+      saturn {
+        fill[0].color: colors.jupiter.ink
+      }
+
+      jupiter {
+        fill[0].color: colors.jupiter.ink,
+        underline: .single
+      }
+
+      mars {
+        fill[0].color: colors.jupiter.ink
+      }
+
+      earth {
+        fill[0].color: colors.jupiter.ink
+      }
+
+      venus {
+        fill[0].color: colors.jupiter.ink
+      }
+
+      table {
+        fill[0].color: colors.jupiter.ink
+      }
+    }
+
+    wordmark {
+      fill[0].color: colors.jupiter.ink
+    }
+  }
+
+  copy = frame {
+    left: 230px,
+    top: 352px,
+    width: 352px,
+    layout: {stack: {direction: .column, item-gap: 20px}},
+    children: [about, serves, add],
+
+    about = text {
+      width: 100%,
+      fill: colors.jupiter.ink,
+      contents: "A Black Forest gateau big enough to hold 1,300 Earths. Marbled buttercream, chocolate sponge and a red spot made of cherry jam.",
+      font-size: 22,
+      font-family: "Hanken Grotesk",
+      font-style: "Medium",
+      line-height: 1.35
+    }
+
+    serves = text {
+      fill: colors.jupiter.ink,
+      contents: "Serves everyone, twice.",
+      font-size: 22,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold"
+    }
+
+    add = frame : buttons.button {
+      fill[0].color: colors.jupiter.ink
+    }
+  }
+
+  note = text {
+    left: 64px,
+    top: 728px,
+    width: 540px,
+    fill: colors.jupiter.ink,
+    contents: "From clouds to centre. Jupiter's real layers melt into each other, so these edges are our best guess.",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.35
+  }
+
+  coreSample = frame {
+    left: 0px,
+    top: 796px,
+    width: 1440px,
+    height: 104px,
+    layout: {stack: {}},
+    children: [layer1, layer2, layer3, layer4, layer5],
+
+    layer1 = frame : segments.segment {
+      width: 130px,
+      padding-left: 10px,
+      padding-right: 10px,
+      fill[0].color: colors.layers.buttercream,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Cloud tops"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Buttercream"
+      }
+    }
+
+    layer2 = frame : segments.segment {
+      width: 262px,
+      fill[0].color: colors.layers.mocha,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Hydrogen"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Mocha sponge"
+      }
+    }
+
+    layer3 = frame : segments.segment {
+      width: 393px,
+      fill[0].color: colors.layers.chocolate-sponge,
+
+      real {
+        contents: "Hydrogen squeezed into liquid metal"
+      }
+
+      flavour {
+        contents: "Chocolate sponge"
+      }
+    }
+
+    layer4 = frame : segments.segment {
+      width: 393px,
+      fill[0].color: colors.layers.cherry-jam,
+
+      real {
+        contents: "A blurry core, rock mixed in"
+      }
+
+      flavour {
+        contents: "Cherry jam"
+      }
+    }
+
+    layer5 = frame : segments.segment {
+      width: 262px,
+      fill[0].color: colors.layers.white-truffle,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "The densest part"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "White truffle"
+      }
+    }
+  }
+}

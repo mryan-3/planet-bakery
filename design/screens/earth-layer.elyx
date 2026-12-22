@@ -1,0 +1,183 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/button.elyx" as buttons
+import "components/segment.elyx" as segments
+import "resources/assets/planets/earth.png" as earthCake
+import "resources/assets/icons/back.svg" as backIcon
+
+export earthLayerScreen = frame {
+  doc: "Runny caramel, tapped in the core sample. The camera pushes into the cake and the tapped layer stands taller.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.earth.ground,
+  overflow: .clip,
+  children: [closeUp, bar, story, coreSample],
+
+  closeUp = frame {
+    left: 560px,
+    top: 0px,
+    width: 880px,
+    height: 796px,
+    overflow: .clip,
+    children: cake,
+
+    cake = frame {
+      left: -560px,
+      top: -700px,
+      width: 1900px,
+      height: 1727px,
+      fill: {image: {ref: earthCake, sizing: .fit}}
+    }
+  }
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 28px,
+    width: 432px,
+
+    places {
+      display: .none
+    }
+
+    box {
+      display: .none
+    }
+  }
+
+  story = frame {
+    left: 64px,
+    top: 148px,
+    width: 432px,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [name, fact, heat, back],
+
+    name = text {
+      width: 100%,
+      fill: colors.earth.title,
+      contents: "Runny caramel",
+      font-size: 92,
+      font-family: "Bagel Fat One",
+      line-height: 0.95
+    }
+
+    fact = text {
+      width: 100%,
+      fill: colors.earth.ink,
+      contents: "This is Earth's outer core: liquid iron and nickel, about 2,260 km thick. It never stops churning, and that churning makes the magnetic field that points your compass north.",
+      font-size: 24,
+      font-family: "Hanken Grotesk",
+      font-style: "Medium",
+      line-height: 1.35
+    }
+
+    heat = text {
+      width: 100%,
+      fill: colors.earth.ink,
+      contents: "At its hottest it matches the surface of the Sun. Blow on it first.",
+      font-size: 24,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.35
+    }
+
+    back = frame : buttons.button {
+      layout.stack.item-gap: 10px,
+      overrides: [insert(arrow, after = .nil)],
+
+      label {
+        contents: "Back to the cake"
+      }
+    }
+  }
+
+  coreSample = frame {
+    left: 0px,
+    top: 764px,
+    width: 1440px,
+    height: 136px,
+    layout: {stack: {align-items: .end}},
+    children: [layer1, layer2, layer3, layer4, layer5],
+
+    layer1 = frame : segments.segment {
+      width: 28px,
+      padding-left: 0px,
+      padding-right: 0px,
+      fill[0].color: colors.layers.chocolate,
+
+      real {
+        contents: ""
+      }
+
+      flavour {
+        contents: ""
+      }
+    }
+
+    layer2 = frame : segments.segment {
+      width: 146px,
+      fill[0].color: colors.layers.vanilla,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Upper mantle"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Vanilla"
+      }
+    }
+
+    layer3 = frame : segments.segment {
+      width: 494px,
+      fill[0].color: colors.layers.caramel-sponge,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Lower mantle"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Caramel sponge"
+      }
+    }
+
+    layer4 = frame : segments.segment {
+      width: 501px,
+      height: 136px,
+
+      real {
+        fill[0].color: colors.layers.chocolate,
+        contents: "Outer core, liquid metal"
+      }
+
+      flavour {
+        fill[0].color: colors.layers.chocolate
+      }
+    }
+
+    layer5 = frame : segments.segment {
+      width: 271px,
+      fill[0].color: colors.layers.toffee,
+
+      real {
+        contents: "Inner core, solid metal"
+      }
+
+      flavour {
+        contents: "Hard toffee"
+      }
+    }
+  }
+
+  arrow = asset {
+    width: 24px,
+    height: 24px,
+    fill: colors.base.white,
+    contents: backIcon
+  }
+}

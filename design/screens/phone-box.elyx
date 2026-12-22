@@ -1,0 +1,196 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/button.elyx" as buttons
+import "components/slot.elyx" as slots
+import "resources/assets/slices/mars.png" as marsSlice
+import "resources/assets/slices/saturn.png" as saturnSlice
+
+export phoneBoxScreen = frame {
+  doc: "The box on a phone.",
+  width: 390px,
+  height: 844px,
+  fill: colors.earth.ground,
+  overflow: .clip,
+  children: [bar, title, count, tray, who, done],
+
+  bar = frame : bars.topBar {
+    left: 20px,
+    top: 16px,
+    width: 350px,
+
+    places {
+      display: .none
+    }
+
+    box {
+      contents: "Back",
+      font-size: 18
+    }
+
+    wordmark {
+      font-size: 24
+    }
+  }
+
+  title = text {
+    left: 20px,
+    top: 80px,
+    fill: colors.earth.title,
+    contents: "Your box",
+    font-size: 64,
+    font-family: "Bagel Fat One",
+    line-height: 1
+  }
+
+  count = text {
+    left: 20px,
+    top: 152px,
+    width: 350px,
+    fill: colors.earth.ink,
+    contents: "Four slices in, room for two more.",
+    font-size: 18,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium"
+  }
+
+  tray = frame {
+    left: 12px,
+    top: 192px,
+    width: 366px,
+    height: 420px,
+    layout: {
+      grid: {
+        columns: [111px, 111px, 111px],
+        rows: [194px, 194px],
+        column-gap: 5px,
+        row-gap: 8px
+      }
+    },
+    fill: colors.base.white,
+    corner-radius: 20px,
+    padding: 12px,
+    children: [slot1, slot2, slot3, slot4, slot5, slot6],
+
+    slot1 = frame : slots.slot {
+      width: 111px,
+      height: 194px,
+
+      slice {
+        left: 16px,
+        top: 13px,
+        width: 78px,
+        height: 167px
+      }
+    }
+
+    slot2 = frame : slots.slot {
+      width: 111px,
+      height: 194px,
+      fill[0].color: colors.mars.ground,
+
+      remove {
+        cross {
+          fill[0].color: colors.mars.ink
+        }
+      }
+
+      slice {
+        fill[0].image.ref: marsSlice,
+        left: 16px,
+        top: 13px,
+        width: 78px,
+        height: 167px
+      }
+    }
+
+    slot3 = frame : slots.slot {
+      width: 111px,
+      height: 194px,
+      fill[0].color: colors.saturn.ground,
+
+      remove {
+        cross {
+          fill[0].color: colors.saturn.ink
+        }
+      }
+
+      slice {
+        fill[0].image.ref: saturnSlice,
+        left: 16px,
+        top: 13px,
+        width: 78px,
+        height: 167px
+      }
+    }
+
+    slot4 = frame : slots.slot {
+      width: 111px,
+      height: 194px,
+
+      slice {
+        left: 16px,
+        top: 13px,
+        width: 78px,
+        height: 167px
+      }
+    }
+
+    slot5 = frame : slots.emptySlot {
+      width: 111px,
+      height: 194px
+    }
+
+    slot6 = frame : slots.emptySlot {
+      width: 111px,
+      height: 194px
+    }
+  }
+
+  who = frame {
+    left: 20px,
+    top: 632px,
+    width: 350px,
+    layout: {stack: {direction: .column, item-gap: 10px}},
+    children: [ask, field],
+
+    ask = text {
+      width: 100%,
+      fill: colors.earth.ink,
+      contents: "Whose name goes on the lid?",
+      font-size: 18,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.35
+    }
+
+    field = frame {
+      width: 100%,
+      height: 56px,
+      layout: {stack: {align-items: .center}},
+      fill: colors.base.white,
+      corner-radius: 12px,
+      padding: [0px, 20px],
+      children: value,
+
+      value = text {
+        fill: colors.earth.title,
+        contents: "Amani",
+        font-size: 26,
+        font-family: "Bagel Fat One"
+      }
+    }
+  }
+
+  done = frame : buttons.button {
+    left: 20px,
+    top: 752px,
+    width: 350px,
+
+    label {
+      contents: "Close the lid"
+    }
+  }
+}

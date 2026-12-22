@@ -1,0 +1,66 @@
+import "screens/table.elyx" as tableScreenFile
+import "screens/venus.elyx" as venusScreenFile
+import "screens/earth.elyx" as earthScreenFile
+import "screens/mars.elyx" as marsScreenFile
+import "screens/jupiter.elyx" as jupiterScreenFile
+import "screens/saturn.elyx" as saturnScreenFile
+import "screens/earth-layer.elyx" as earthLayerScreenFile
+import "screens/box.elyx" as boxScreenFile
+import "screens/phone-table.elyx" as phoneTableScreenFile
+import "screens/phone-earth.elyx" as phoneEarthScreenFile
+import "screens/phone-box.elyx" as phoneBoxScreenFile
+
+tableScreen = frame : tableScreenFile.tableScreen {
+  left: 0px,
+  top: 0px
+}
+
+venusScreen = frame : venusScreenFile.venusScreen {
+  left: 1800px,
+  top: 0px
+}
+
+earthScreen = frame : earthScreenFile.earthScreen {
+  left: 3600px,
+  top: 0px
+}
+
+marsScreen = frame : marsScreenFile.marsScreen {
+  left: 0px,
+  top: 1200px
+}
+
+jupiterScreen = frame : jupiterScreenFile.jupiterScreen {
+  left: 1800px,
+  top: 1200px
+}
+
+saturnScreen = frame : saturnScreenFile.saturnScreen {
+  left: 3600px,
+  top: 1200px
+}
+
+earthLayerScreen = frame : earthLayerScreenFile.earthLayerScreen {
+  left: 0px,
+  top: 2400px
+}
+
+boxScreen = frame : boxScreenFile.boxScreen {
+  left: 1800px,
+  top: 2400px
+}
+
+phoneTableScreen = frame : phoneTableScreenFile.phoneTableScreen {
+  left: 3600px,
+  top: 2400px
+}
+
+phoneEarthScreen = frame : phoneEarthScreenFile.phoneEarthScreen {
+  left: 4300px,
+  top: 2400px
+}
+
+phoneBoxScreen = frame : phoneBoxScreenFile.phoneBoxScreen {
+  left: 5000px,
+  top: 2400px
+}
