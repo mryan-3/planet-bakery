@@ -1,0 +1,562 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/slot.elyx" as slots
+import "resources/assets/slices/earth.png" as earthSlice
+import "resources/assets/slices/venus.png" as venusSlice
+import "resources/assets/slices/mars.png" as marsSlice
+import "resources/assets/slices/jupiter.png" as jupiterSlice
+import "resources/assets/slices/saturn.png" as saturnSlice
+
+export cakeBox = frame {
+  doc: "The box is as big as what you pick: three across, four as two by two, five as three over two, six as two rows. Empty places only show until you reach three.",
+  left: 0px,
+  top: 0px,
+  width: 720px,
+  height: 377px,
+  fill: colors.base.white,
+  corner-radius: 28px,
+  children: [slice1, slice2, slice3, label],
+
+  slice1 = frame : slots.slot {
+    left: 28px,
+    top: 28px,
+    width: 213px,
+    height: 265px,
+    fill[0].color: colors.earth.ground,
+
+    remove {
+      cross {
+        fill[0].color: colors.earth.ink
+      }
+    }
+
+    slice {
+      fill[0].image.ref: earthSlice,
+      left: 19px,
+      top: 19px,
+      width: 175px,
+      height: 227px
+    }
+  }
+
+  slice2 = frame : slots.slot {
+    left: 253px,
+    top: 28px,
+    width: 213px,
+    height: 265px,
+    fill[0].color: colors.mars.ground,
+
+    remove {
+      cross {
+        fill[0].color: colors.mars.ink
+      }
+    }
+
+    slice {
+      fill[0].image.ref: marsSlice,
+      left: 19px,
+      top: 19px,
+      width: 175px,
+      height: 227px
+    }
+  }
+
+  slice3 = frame : slots.slot {
+    left: 479px,
+    top: 28px,
+    width: 213px,
+    height: 265px,
+    fill[0].color: colors.mars.ground,
+
+    remove {
+      cross {
+        fill[0].color: colors.mars.ink
+      }
+    }
+
+    slice {
+      fill[0].image.ref: marsSlice,
+      left: 19px,
+      top: 19px,
+      width: 175px,
+      height: 227px
+    }
+  }
+
+  label = text {
+    left: 0px,
+    top: 313px,
+    width: 720px,
+    fill: colors.earth.title,
+    contents: "For Willow, from Amani",
+    font-size: 30,
+    font-family: "Bagel Fat One",
+    line-height: 1.2,
+    align: .center
+  }
+}
+
+export cakeBoxOfFive = frame {
+  left: 1100px,
+  top: 0px,
+  width: 720px,
+  height: 650px,
+  fill: colors.base.white,
+  corner-radius: 28px,
+  children: [slice1, slice2, slice3, slice4, slice5, label],
+
+  slice1 = frame : slots.slot {
+    left: 28px,
+    top: 28px,
+    width: 213px,
+    height: 265px,
+    fill[0].color: colors.earth.ground,
+
+    remove {
+      cross {
+        fill[0].color: colors.earth.ink
+      }
+    }
+
+    slice {
+      fill[0].image.ref: earthSlice,
+      left: 19px,
+      top: 19px,
+      width: 175px,
+      height: 227px
+    }
+  }
+
+  slice2 = frame : slots.slot {
+    left: 253px,
+    top: 28px,
+    width: 213px,
+    height: 265px,
+    fill[0].color: colors.mars.ground,
+
+    remove {
+      cross {
+        fill[0].color: colors.mars.ink
+      }
+    }
+
+    slice {
+      fill[0].image.ref: marsSlice,
+      left: 19px,
+      top: 19px,
+      width: 175px,
+      height: 227px
+    }
+  }
+
+  slice3 = frame : slots.slot {
+    left: 479px,
+    top: 28px,
+    width: 213px,
+    height: 265px,
+    fill[0].color: colors.saturn.ground,
+
+    remove {
+      cross {
+        fill[0].color: colors.saturn.ink
+      }
+    }
+
+    slice {
+      fill[0].image.ref: saturnSlice,
+      left: 19px,
+      top: 19px,
+      width: 175px,
+      height: 227px
+    }
+  }
+
+  slice4 = frame : slots.slot {
+    left: 28px,
+    top: 305px,
+    width: 326px,
+    height: 261px,
+    fill[0].color: colors.venus.ground,
+
+    remove {
+      cross {
+        fill[0].color: colors.venus.ink
+      }
+    }
+
+    slice {
+      fill[0].image.ref: venusSlice,
+      left: 29px,
+      top: 29px,
+      width: 268px,
+      height: 203px
+    }
+  }
+
+  slice5 = frame : slots.slot {
+    left: 366px,
+    top: 305px,
+    width: 326px,
+    height: 261px,
+    fill[0].color: colors.jupiter.ground,
+
+    remove {
+      cross {
+        fill[0].color: colors.jupiter.ink
+      }
+    }
+
+    slice {
+      fill[0].image.ref: jupiterSlice,
+      left: 29px,
+      top: 29px,
+      width: 268px,
+      height: 203px
+    }
+  }
+
+  label = text {
+    left: 0px,
+    top: 586px,
+    width: 720px,
+    fill: colors.earth.title,
+    contents: "For Willow, from Amani",
+    font-size: 30,
+    font-family: "Bagel Fat One",
+    line-height: 1.2,
+    align: .center
+  }
+}
+
+export openedBox = frame {
+  doc: "What they find under the lid. Tapping a slice goes to the cake it came from.",
+  left: 0px,
+  top: 540px,
+  width: 720px,
+  height: 377px,
+  fill: colors.base.white,
+  corner-radius: 28px,
+  children: [slice1, slice2, slice3, name1, name2, name3, label],
+
+  slice1 = frame : slots.slot {
+    left: 28px,
+    top: 28px,
+    width: 213px,
+    height: 265px,
+    fill[0].color: colors.earth.ground,
+
+    slice {
+      fill[0].image.ref: earthSlice,
+      left: 19px,
+      top: 19px,
+      width: 175px,
+      height: 191px
+    }
+
+    remove {
+      display: .none
+    }
+  }
+
+  slice2 = frame : slots.slot {
+    left: 253px,
+    top: 28px,
+    width: 213px,
+    height: 265px,
+    fill[0].color: colors.mars.ground,
+
+    slice {
+      fill[0].image.ref: marsSlice,
+      left: 19px,
+      top: 19px,
+      width: 175px,
+      height: 191px
+    }
+
+    remove {
+      display: .none
+    }
+  }
+
+  slice3 = frame : slots.slot {
+    left: 479px,
+    top: 28px,
+    width: 213px,
+    height: 265px,
+    fill[0].color: colors.mars.ground,
+
+    slice {
+      fill[0].image.ref: marsSlice,
+      left: 19px,
+      top: 19px,
+      width: 175px,
+      height: 191px
+    }
+
+    remove {
+      display: .none
+    }
+  }
+
+  name1 = text {
+    left: 28px,
+    top: 257px,
+    width: 213px,
+    fill: colors.earth.ink,
+    contents: "Earth",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.5,
+    align: .center
+  }
+
+  name2 = text {
+    left: 253px,
+    top: 257px,
+    width: 213px,
+    fill: colors.mars.ink,
+    contents: "Mars",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.5,
+    align: .center
+  }
+
+  name3 = text {
+    left: 479px,
+    top: 257px,
+    width: 213px,
+    fill: colors.mars.ink,
+    contents: "Mars",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.5,
+    align: .center
+  }
+
+  label = text {
+    left: 0px,
+    top: 313px,
+    width: 720px,
+    fill: colors.earth.title,
+    contents: "For Willow, from Amani",
+    font-size: 30,
+    font-family: "Bagel Fat One",
+    line-height: 1.2,
+    align: .center
+  }
+}
+
+export phoneCakeBox = frame {
+  left: 2000px,
+  top: 0px,
+  width: 350px,
+  height: 213px,
+  fill: colors.base.white,
+  corner-radius: 28px,
+  children: [slice1, slice2, slice3, label],
+
+  slice1 = frame : slots.slot {
+    left: 12px,
+    top: 12px,
+    width: 103px,
+    height: 145px,
+    fill[0].color: colors.earth.ground,
+
+    remove {
+      cross {
+        fill[0].color: colors.earth.ink
+      }
+    }
+
+    slice {
+      fill[0].image.ref: earthSlice,
+      left: 9px,
+      top: 9px,
+      width: 85px,
+      height: 127px
+    }
+  }
+
+  slice2 = frame : slots.slot {
+    left: 123px,
+    top: 12px,
+    width: 103px,
+    height: 145px,
+    fill[0].color: colors.mars.ground,
+
+    remove {
+      cross {
+        fill[0].color: colors.mars.ink
+      }
+    }
+
+    slice {
+      fill[0].image.ref: marsSlice,
+      left: 9px,
+      top: 9px,
+      width: 85px,
+      height: 127px
+    }
+  }
+
+  slice3 = frame : slots.slot {
+    left: 235px,
+    top: 12px,
+    width: 103px,
+    height: 145px,
+    fill[0].color: colors.mars.ground,
+
+    remove {
+      cross {
+        fill[0].color: colors.mars.ink
+      }
+    }
+
+    slice {
+      fill[0].image.ref: marsSlice,
+      left: 9px,
+      top: 9px,
+      width: 85px,
+      height: 127px
+    }
+  }
+
+  label = text {
+    left: 0px,
+    top: 169px,
+    width: 350px,
+    fill: colors.earth.title,
+    contents: "For Willow, from Amani",
+    font-size: 20,
+    font-family: "Bagel Fat One",
+    line-height: 1.2,
+    align: .center
+  }
+}
+
+export phoneOpenedBox = frame {
+  left: 2000px,
+  top: 540px,
+  width: 350px,
+  height: 213px,
+  fill: colors.base.white,
+  corner-radius: 28px,
+  children: [slice1, slice2, slice3, name1, name2, name3, label],
+
+  slice1 = frame : slots.slot {
+    left: 12px,
+    top: 12px,
+    width: 103px,
+    height: 145px,
+    fill[0].color: colors.earth.ground,
+
+    slice {
+      fill[0].image.ref: earthSlice,
+      left: 9px,
+      top: 9px,
+      width: 85px,
+      height: 109px
+    }
+
+    remove {
+      display: .none
+    }
+  }
+
+  slice2 = frame : slots.slot {
+    left: 123px,
+    top: 12px,
+    width: 103px,
+    height: 145px,
+    fill[0].color: colors.mars.ground,
+
+    slice {
+      fill[0].image.ref: marsSlice,
+      left: 9px,
+      top: 9px,
+      width: 85px,
+      height: 109px
+    }
+
+    remove {
+      display: .none
+    }
+  }
+
+  slice3 = frame : slots.slot {
+    left: 235px,
+    top: 12px,
+    width: 103px,
+    height: 145px,
+    fill[0].color: colors.mars.ground,
+
+    slice {
+      fill[0].image.ref: marsSlice,
+      left: 9px,
+      top: 9px,
+      width: 85px,
+      height: 109px
+    }
+
+    remove {
+      display: .none
+    }
+  }
+
+  name1 = text {
+    left: 12px,
+    top: 127px,
+    width: 103px,
+    fill: colors.earth.ink,
+    contents: "Earth",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.5,
+    align: .center
+  }
+
+  name2 = text {
+    left: 123px,
+    top: 127px,
+    width: 103px,
+    fill: colors.mars.ink,
+    contents: "Mars",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.5,
+    align: .center
+  }
+
+  name3 = text {
+    left: 235px,
+    top: 127px,
+    width: 103px,
+    fill: colors.mars.ink,
+    contents: "Mars",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.5,
+    align: .center
+  }
+
+  label = text {
+    left: 0px,
+    top: 169px,
+    width: 350px,
+    fill: colors.earth.title,
+    contents: "For Willow, from Amani",
+    font-size: 20,
+    font-family: "Bagel Fat One",
+    line-height: 1.2,
+    align: .center
+  }
+}

@@ -1,0 +1,54 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/lid.elyx" as lids
+import "components/preview-bar.elyx" as previews
+import "resources/assets/rides/parachute.png" as parachuteRide
+
+export phoneArriveScreen = frame {
+  doc: "The preview on a phone, with the box on its way down.",
+  width: 390px,
+  height: 844px,
+  fill: colors.earth.ground,
+  overflow: .clip,
+  children: [bar, lid, ride, previewBar],
+
+  bar = frame : bars.topBar {
+    left: 20px,
+    top: 8px,
+    width: 350px,
+
+    places {
+      display: .none
+    }
+
+    box {
+      display: .none
+    }
+
+    wordmark {
+      font-size: 24
+    }
+  }
+
+  lid = frame : lids.phoneLid {
+    left: 14px,
+    top: 243px,
+    transform: [0.9998, -0.0174, 0, 0.0174, 0.9998, 0]
+  }
+
+  ride = frame {
+    left: 57px,
+    top: -11px,
+    width: 285px,
+    height: 278px,
+    fill: {image: {ref: parachuteRide, sizing: .fit}}
+  }
+
+  previewBar = frame : previews.phonePreviewBar {
+    left: 0px,
+    top: 732px
+  }
+}

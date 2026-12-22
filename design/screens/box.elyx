@@ -4,21 +4,20 @@ use "resources/fonts/HankenGrotesk.ttf"
 import "tokens/colors.elyx" as colors
 import "components/top-bar.elyx" as bars
 import "components/button.elyx" as buttons
-import "components/slot.elyx" as slots
-import "resources/assets/slices/mars.png" as marsSlice
-import "resources/assets/slices/saturn.png" as saturnSlice
+import "components/cake-box.elyx" as cakes
+import "components/slice-shelf.elyx" as shelves
 
 export boxScreen = frame {
-  doc: "The box, half full. The name you type appears on the box as you type it.",
+  doc: "Three slices is the least a box can hold, so the lid can close.",
   width: 1440px,
   height: 900px,
   fill: colors.earth.ground,
   overflow: .clip,
-  children: [bar, words, cakeBox],
+  children: [bar, title, count, more, shelf, done, honest, cakeBox],
 
   bar = frame : bars.topBar {
     left: 64px,
-    top: 28px,
+    top: 20px,
 
     places {
       display: .none
@@ -29,179 +28,69 @@ export boxScreen = frame {
     }
   }
 
-  words = frame {
+  title = text {
     left: 64px,
-    top: 172px,
-    width: 432px,
-    layout: {stack: {direction: .column, item-gap: 20px}},
-    children: [title, count, who, field, done, honest],
+    top: 216px,
+    fill: colors.earth.title,
+    contents: "Your box",
+    font-size: 104,
+    font-family: "Bagel Fat One",
+    line-height: 1
+  }
 
-    title = text {
-      fill: colors.earth.title,
-      contents: "Your box",
-      font-size: 112,
-      font-family: "Bagel Fat One",
-      line-height: 1
-    }
+  count = text {
+    left: 64px,
+    top: 344px,
+    width: 480px,
+    fill: colors.earth.ink,
+    contents: "Three slices make a proper box. There's space for three more, if they're hungry.",
+    font-size: 22,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.5
+  }
 
-    count = text {
-      width: 100%,
-      fill: colors.earth.ink,
-      contents: "Four slices in, room for two more. Mixing planets is encouraged.",
-      font-size: 24,
-      font-family: "Hanken Grotesk",
-      font-style: "Medium",
-      line-height: 1.35
-    }
+  more = text {
+    left: 64px,
+    top: 446px,
+    fill: colors.earth.ink,
+    contents: "Pop another one in",
+    font-size: 20,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.4
+  }
 
-    who = text {
-      width: 100%,
-      fill: colors.earth.ink,
-      contents: "Whose name goes on the lid?",
-      font-size: 20,
-      font-family: "Hanken Grotesk",
-      font-style: "Bold",
-      line-height: 1.35
-    }
+  shelf = frame : shelves.sliceShelf {
+    left: 64px,
+    top: 486px
+  }
 
-    field = frame {
-      width: 100%,
-      height: 64px,
-      layout: {stack: {align-items: .center}},
-      fill: colors.base.white,
-      corner-radius: 12px,
-      padding: [0px, 20px],
-      children: value,
+  done = frame : buttons.button {
+    left: 64px,
+    top: 608px,
+    width: 169px,
+    height: 60px,
 
-      value = text {
-        fill: colors.earth.title,
-        contents: "Amani",
-        font-size: 26,
-        font-family: "Bagel Fat One"
-      }
-    }
-
-    done = frame : buttons.button {
-      label {
-        contents: "Close the lid"
-      }
-    }
-
-    honest = text {
-      width: 100%,
-      fill: colors.earth.ink,
-      contents: "This is a pretend bakery. Nothing is for sale, sadly.",
-      font-size: 16,
-      font-family: "Hanken Grotesk",
-      font-style: "Medium",
-      line-height: 1.35
+    label {
+      contents: "Close the lid",
+      font-size: 20
     }
   }
 
-  cakeBox = frame {
-    left: 600px,
-    top: 120px,
-    width: 776px,
-    height: 716px,
-    fill: colors.base.white,
-    corner-radius: 28px,
-    children: [tray, lidName],
+  honest = text {
+    left: 64px,
+    top: 692px,
+    fill: colors.earth.ink,
+    contents: "This is a pretend bakery. Nothing is for sale, sadly.",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.5
+  }
 
-    tray = frame {
-      left: 28px,
-      top: 28px,
-      width: 720px,
-      height: 588px,
-      layout: {
-        grid: {
-          columns: [232px, 232px, 232px],
-          rows: [288px, 288px],
-          column-gap: 12px,
-          row-gap: 12px
-        }
-      },
-      children: [slot1, slot2, slot3, slot4, slot5, slot6],
-
-      slot1 = frame : slots.slot {
-        height: 288px,
-
-        slice {
-          left: 35px,
-          top: 20px,
-          width: 162px,
-          height: 248px
-        }
-      }
-
-      slot2 = frame : slots.slot {
-        height: 288px,
-        fill[0].color: colors.mars.ground,
-
-        remove {
-          cross {
-            fill[0].color: colors.mars.ink
-          }
-        }
-
-        slice {
-          fill[0].image.ref: marsSlice,
-          left: 35px,
-          top: 20px,
-          width: 162px,
-          height: 248px
-        }
-      }
-
-      slot3 = frame : slots.slot {
-        height: 288px,
-        fill[0].color: colors.saturn.ground,
-
-        remove {
-          cross {
-            fill[0].color: colors.saturn.ink
-          }
-        }
-
-        slice {
-          fill[0].image.ref: saturnSlice,
-          left: 35px,
-          top: 20px,
-          width: 162px,
-          height: 248px
-        }
-      }
-
-      slot4 = frame : slots.slot {
-        height: 288px,
-
-        slice {
-          left: 35px,
-          top: 20px,
-          width: 162px,
-          height: 248px
-        }
-      }
-
-      slot5 = frame : slots.emptySlot {
-        width: 232px,
-        height: 288px
-      }
-
-      slot6 = frame : slots.emptySlot {
-        width: 232px,
-        height: 288px
-      }
-    }
-
-    lidName = text {
-      left: 0px,
-      top: 638px,
-      width: 776px,
-      fill: colors.earth.title,
-      contents: "For Amani, from Planet Bakery",
-      font-size: 30,
-      font-family: "Bagel Fat One",
-      align: .center
-    }
+  cakeBox = frame : cakes.cakeBox {
+    left: 656px,
+    top: 278px
   }
 }

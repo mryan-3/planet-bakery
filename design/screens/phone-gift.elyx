@@ -1,0 +1,79 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/button.elyx" as buttons
+import "components/cake-box.elyx" as cakes
+import "components/note.elyx" as notes
+
+export phoneGiftScreen = frame {
+  doc: "The opened box on a phone.",
+  width: 390px,
+  height: 844px,
+  fill: colors.earth.ground,
+  overflow: .clip,
+  children: [bar, title, story, note, cakeBox, own],
+
+  bar = frame : bars.topBar {
+    left: 20px,
+    top: 8px,
+    width: 350px,
+
+    places {
+      display: .none
+    }
+
+    box {
+      display: .none
+    }
+
+    wordmark {
+      font-size: 24
+    }
+  }
+
+  title = text {
+    left: 20px,
+    top: 64px,
+    fill: colors.earth.title,
+    contents: "Dig in",
+    font-size: 48,
+    font-family: "Bagel Fat One",
+    line-height: 1.05
+  }
+
+  story = text {
+    left: 20px,
+    top: 126px,
+    width: 350px,
+    fill: colors.earth.ink,
+    contents: "Three slices, cut from Earth and Mars. Tap one to see the cake it came from.",
+    font-size: 18,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.5
+  }
+
+  note = frame : notes.phoneNote {
+    left: 20px,
+    top: 196px
+  }
+
+  cakeBox = frame : cakes.phoneOpenedBox {
+    left: 20px,
+    top: 343px
+  }
+
+  own = frame : buttons.button {
+    left: 20px,
+    top: 580px,
+    width: 246px,
+    height: 56px,
+
+    label {
+      contents: "Pack a box of your own",
+      font-size: 18
+    }
+  }
+}

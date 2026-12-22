@@ -1,0 +1,96 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/button.elyx" as buttons
+import "components/cake-box.elyx" as cakes
+import "components/slice-shelf.elyx" as shelves
+
+export boxOfFiveScreen = frame {
+  doc: "Five slices, with no blank places.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.earth.ground,
+  overflow: .clip,
+  children: [bar, title, count, more, shelf, done, honest, cakeBox],
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 20px,
+
+    places {
+      display: .none
+    }
+
+    box {
+      contents: "Back to the cakes"
+    }
+  }
+
+  title = text {
+    left: 64px,
+    top: 216px,
+    fill: colors.earth.title,
+    contents: "Your box",
+    font-size: 104,
+    font-family: "Bagel Fat One",
+    line-height: 1
+  }
+
+  count = text {
+    left: 64px,
+    top: 344px,
+    width: 480px,
+    fill: colors.earth.ink,
+    contents: "Five slices make a proper box. There's space for one more, if they're hungry.",
+    font-size: 22,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.5
+  }
+
+  more = text {
+    left: 64px,
+    top: 446px,
+    fill: colors.earth.ink,
+    contents: "Pop another one in",
+    font-size: 20,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.4
+  }
+
+  shelf = frame : shelves.sliceShelf {
+    left: 64px,
+    top: 486px
+  }
+
+  done = frame : buttons.button {
+    left: 64px,
+    top: 608px,
+    width: 169px,
+    height: 60px,
+
+    label {
+      contents: "Close the lid",
+      font-size: 20
+    }
+  }
+
+  honest = text {
+    left: 64px,
+    top: 692px,
+    fill: colors.earth.ink,
+    contents: "This is a pretend bakery. Nothing is for sale, sadly.",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.5
+  }
+
+  cakeBox = frame : cakes.cakeBoxOfFive {
+    left: 656px,
+    top: 141px
+  }
+}

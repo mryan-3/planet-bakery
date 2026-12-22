@@ -1,0 +1,69 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/button.elyx" as buttons
+import "components/lid.elyx" as lids
+
+export giftShutScreen = frame {
+  doc: "What they see once it lands.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.earth.ground,
+  overflow: .clip,
+  children: [bar, title, story, open, lid],
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 20px,
+
+    places {
+      display: .none
+    }
+
+    box {
+      display: .none
+    }
+  }
+
+  title = text {
+    left: 64px,
+    top: 289px,
+    width: 528px,
+    fill: colors.earth.title,
+    contents: "Willow, you've got cake",
+    font-size: 80,
+    font-family: "Bagel Fat One",
+    line-height: 1.05
+  }
+
+  story = text {
+    left: 64px,
+    top: 481px,
+    width: 480px,
+    fill: colors.earth.ink,
+    contents: "Amani packed you a box from Planet Bakery. It came by rover, so it's been on the road a while.",
+    font-size: 22,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.5
+  }
+
+  open = frame : buttons.button {
+    left: 64px,
+    top: 583px,
+    width: 178px,
+    height: 60px,
+
+    label {
+      contents: "Open the box",
+      font-size: 20
+    }
+  }
+
+  lid = frame : lids.lid {
+    left: 650px,
+    top: 272px
+  }
+}

@@ -1,0 +1,345 @@
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "resources/assets/slices/venus.png" as venusSlice
+import "resources/assets/slices/earth.png" as earthSlice
+import "resources/assets/slices/mars.png" as marsSlice
+import "resources/assets/slices/jupiter.png" as jupiterSlice
+import "resources/assets/slices/saturn.png" as saturnSlice
+
+export sliceShelf = frame {
+  doc: "Tap a slice to pop it straight in the box. Goes away once six are in.",
+  left: 0px,
+  top: 0px,
+  width: 448px,
+  height: 98px,
+  children: [venus, earth, mars, jupiter, saturn],
+
+  venus = frame {
+    left: 0px,
+    top: 0px,
+    width: 80px,
+    height: 98px,
+    fill: colors.venus.ground,
+    border: {color: colors.base.white, width: 2px, position: .outside},
+    corner-radius: 12px,
+    children: [slice, name],
+
+    slice = frame {
+      left: 6px,
+      top: 8px,
+      width: 68px,
+      height: 60px,
+      fill: {image: {ref: venusSlice, sizing: .fit}}
+    }
+
+    name = text {
+      left: 0px,
+      top: 72px,
+      width: 80px,
+      fill: colors.venus.ink,
+      contents: "Venus",
+      font-size: 14,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.4,
+      align: .center
+    }
+  }
+
+  earth = frame {
+    left: 92px,
+    top: 0px,
+    width: 80px,
+    height: 98px,
+    fill: colors.earth.ground,
+    border: {color: colors.base.white, width: 2px, position: .outside},
+    corner-radius: 12px,
+    children: [slice, name],
+
+    slice = frame {
+      left: 6px,
+      top: 8px,
+      width: 68px,
+      height: 60px,
+      fill: {image: {ref: earthSlice, sizing: .fit}}
+    }
+
+    name = text {
+      left: 0px,
+      top: 72px,
+      width: 80px,
+      fill: colors.earth.ink,
+      contents: "Earth",
+      font-size: 14,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.4,
+      align: .center
+    }
+  }
+
+  mars = frame {
+    left: 184px,
+    top: 0px,
+    width: 80px,
+    height: 98px,
+    fill: colors.mars.ground,
+    border: {color: colors.base.white, width: 2px, position: .outside},
+    corner-radius: 12px,
+    children: [slice, name],
+
+    slice = frame {
+      left: 6px,
+      top: 8px,
+      width: 68px,
+      height: 60px,
+      fill: {image: {ref: marsSlice, sizing: .fit}}
+    }
+
+    name = text {
+      left: 0px,
+      top: 72px,
+      width: 80px,
+      fill: colors.mars.ink,
+      contents: "Mars",
+      font-size: 14,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.4,
+      align: .center
+    }
+  }
+
+  jupiter = frame {
+    left: 276px,
+    top: 0px,
+    width: 80px,
+    height: 98px,
+    fill: colors.jupiter.ground,
+    border: {color: colors.base.white, width: 2px, position: .outside},
+    corner-radius: 12px,
+    children: [slice, name],
+
+    slice = frame {
+      left: 6px,
+      top: 8px,
+      width: 68px,
+      height: 60px,
+      fill: {image: {ref: jupiterSlice, sizing: .fit}}
+    }
+
+    name = text {
+      left: 0px,
+      top: 72px,
+      width: 80px,
+      fill: colors.jupiter.ink,
+      contents: "Jupiter",
+      font-size: 14,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.4,
+      align: .center
+    }
+  }
+
+  saturn = frame {
+    left: 368px,
+    top: 0px,
+    width: 80px,
+    height: 98px,
+    fill: colors.saturn.ground,
+    border: {color: colors.base.white, width: 2px, position: .outside},
+    corner-radius: 12px,
+    children: [slice, name],
+
+    slice = frame {
+      left: 6px,
+      top: 8px,
+      width: 68px,
+      height: 60px,
+      fill: {image: {ref: saturnSlice, sizing: .fit}}
+    }
+
+    name = text {
+      left: 0px,
+      top: 72px,
+      width: 80px,
+      fill: colors.saturn.ink,
+      contents: "Saturn",
+      font-size: 14,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.4,
+      align: .center
+    }
+  }
+}
+
+export phoneSliceShelf = frame {
+  left: 0px,
+  top: 200px,
+  width: 350px,
+  height: 86px,
+  children: [venus, earth, mars, jupiter, saturn],
+
+  venus = frame {
+    left: 0px,
+    top: 0px,
+    width: 64px,
+    height: 86px,
+    fill: colors.venus.ground,
+    border: {color: colors.base.white, width: 2px, position: .outside},
+    corner-radius: 12px,
+    children: [slice, name],
+
+    slice = frame {
+      left: 6px,
+      top: 8px,
+      width: 52px,
+      height: 48px,
+      fill: {image: {ref: venusSlice, sizing: .fit}}
+    }
+
+    name = text {
+      left: 0px,
+      top: 58px,
+      width: 64px,
+      fill: colors.venus.ink,
+      contents: "Venus",
+      font-size: 14,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.4,
+      align: .center
+    }
+  }
+
+  earth = frame {
+    left: 72px,
+    top: 0px,
+    width: 64px,
+    height: 86px,
+    fill: colors.earth.ground,
+    border: {color: colors.base.white, width: 2px, position: .outside},
+    corner-radius: 12px,
+    children: [slice, name],
+
+    slice = frame {
+      left: 6px,
+      top: 8px,
+      width: 52px,
+      height: 48px,
+      fill: {image: {ref: earthSlice, sizing: .fit}}
+    }
+
+    name = text {
+      left: 0px,
+      top: 58px,
+      width: 64px,
+      fill: colors.earth.ink,
+      contents: "Earth",
+      font-size: 14,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.4,
+      align: .center
+    }
+  }
+
+  mars = frame {
+    left: 143px,
+    top: 0px,
+    width: 64px,
+    height: 86px,
+    fill: colors.mars.ground,
+    border: {color: colors.base.white, width: 2px, position: .outside},
+    corner-radius: 12px,
+    children: [slice, name],
+
+    slice = frame {
+      left: 6px,
+      top: 8px,
+      width: 52px,
+      height: 48px,
+      fill: {image: {ref: marsSlice, sizing: .fit}}
+    }
+
+    name = text {
+      left: 0px,
+      top: 58px,
+      width: 64px,
+      fill: colors.mars.ink,
+      contents: "Mars",
+      font-size: 14,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.4,
+      align: .center
+    }
+  }
+
+  jupiter = frame {
+    left: 214px,
+    top: 0px,
+    width: 64px,
+    height: 86px,
+    fill: colors.jupiter.ground,
+    border: {color: colors.base.white, width: 2px, position: .outside},
+    corner-radius: 12px,
+    children: [slice, name],
+
+    slice = frame {
+      left: 6px,
+      top: 8px,
+      width: 52px,
+      height: 48px,
+      fill: {image: {ref: jupiterSlice, sizing: .fit}}
+    }
+
+    name = text {
+      left: 0px,
+      top: 58px,
+      width: 64px,
+      fill: colors.jupiter.ink,
+      contents: "Jupiter",
+      font-size: 14,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.4,
+      align: .center
+    }
+  }
+
+  saturn = frame {
+    left: 286px,
+    top: 0px,
+    width: 64px,
+    height: 86px,
+    fill: colors.saturn.ground,
+    border: {color: colors.base.white, width: 2px, position: .outside},
+    corner-radius: 12px,
+    children: [slice, name],
+
+    slice = frame {
+      left: 6px,
+      top: 8px,
+      width: 52px,
+      height: 48px,
+      fill: {image: {ref: saturnSlice, sizing: .fit}}
+    }
+
+    name = text {
+      left: 0px,
+      top: 58px,
+      width: 64px,
+      fill: colors.saturn.ink,
+      contents: "Saturn",
+      font-size: 14,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.4,
+      align: .center
+    }
+  }
+}

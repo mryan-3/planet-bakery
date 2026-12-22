@@ -1,0 +1,74 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/button.elyx" as buttons
+import "components/cake-box.elyx" as cakes
+import "components/note.elyx" as notes
+
+export giftOpenScreen = frame {
+  doc: "The lid is off and the note is out.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.earth.ground,
+  overflow: .clip,
+  children: [bar, title, story, note, own, cakeBox],
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 20px,
+
+    places {
+      display: .none
+    }
+
+    box {
+      display: .none
+    }
+  }
+
+  title = text {
+    left: 64px,
+    top: 242px,
+    fill: colors.earth.title,
+    contents: "Dig in",
+    font-size: 80,
+    font-family: "Bagel Fat One",
+    line-height: 1.05
+  }
+
+  story = text {
+    left: 64px,
+    top: 350px,
+    width: 480px,
+    fill: colors.earth.ink,
+    contents: "Three slices, cut from Earth and Mars. Tap one to see the cake it came from.",
+    font-size: 22,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.5
+  }
+
+  note = frame : notes.note {
+    left: 64px,
+    top: 444px
+  }
+
+  own = frame : buttons.button {
+    left: 64px,
+    top: 630px,
+    width: 267px,
+    height: 60px,
+
+    label {
+      contents: "Pack a box of your own",
+      font-size: 20
+    }
+  }
+
+  cakeBox = frame : cakes.openedBox {
+    left: 656px,
+    top: 278px
+  }
+}

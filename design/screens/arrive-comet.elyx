@@ -1,0 +1,49 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/lid.elyx" as lids
+import "components/preview-bar.elyx" as previews
+import "resources/assets/rides/comet.png" as cometRide
+
+export arriveCometScreen = frame {
+  doc: "The comet shoots past and the box swoops in behind it.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.earth.ground,
+  overflow: .clip,
+  children: [bar, ride, lid, previewBar],
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 20px,
+
+    places {
+      display: .none
+    }
+
+    box {
+      display: .none
+    }
+  }
+
+  ride = frame {
+    left: 124px,
+    top: -122px,
+    width: 720px,
+    height: 663px,
+    fill: {image: {ref: cometRide, sizing: .fit}}
+  }
+
+  lid = frame : lids.lid {
+    left: 800px,
+    top: 166px,
+    transform: [0.9547, -0.0242, 0, 0.0242, 0.9547, 0]
+  }
+
+  previewBar = frame : previews.previewBar {
+    left: 0px,
+    top: 816px
+  }
+}

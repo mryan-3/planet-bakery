@@ -1,0 +1,92 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "resources/assets/planets/sun.png" as sunCake
+
+export lid = frame {
+  doc: "Drops on when you close the box and flies off when they open it.",
+  left: 0px,
+  top: 0px,
+  width: 732px,
+  height: 389px,
+  fill: colors.earth.title,
+  corner-radius: 28px,
+  children: [tart, to, by],
+
+  tart = frame {
+    left: 288px,
+    top: 66px,
+    width: 156px,
+    height: 156px,
+    fill: {image: {ref: sunCake, sizing: .fit}}
+  }
+
+  to = text {
+    left: 0px,
+    top: 234px,
+    width: 732px,
+    fill: colors.base.white,
+    contents: "For Willow",
+    font-size: 48,
+    font-family: "Bagel Fat One",
+    line-height: 1,
+    align: .center
+  }
+
+  by = text {
+    left: 0px,
+    top: 294px,
+    width: 732px,
+    fill: colors.base.white,
+    contents: "from Amani",
+    font-size: 20,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.4,
+    align: .center
+  }
+}
+
+export phoneLid = frame {
+  left: 1100px,
+  top: 0px,
+  width: 362px,
+  height: 225px,
+  fill: colors.earth.title,
+  corner-radius: 28px,
+  children: [tart, to, by],
+
+  tart = frame {
+    left: 136px,
+    top: 26px,
+    width: 90px,
+    height: 90px,
+    fill: {image: {ref: sunCake, sizing: .fit}}
+  }
+
+  to = text {
+    left: 0px,
+    top: 128px,
+    width: 362px,
+    fill: colors.base.white,
+    contents: "For Willow",
+    font-size: 30,
+    font-family: "Bagel Fat One",
+    line-height: 1,
+    align: .center
+  }
+
+  by = text {
+    left: 0px,
+    top: 170px,
+    width: 362px,
+    fill: colors.base.white,
+    contents: "from Amani",
+    font-size: 18,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.5,
+    align: .center
+  }
+}

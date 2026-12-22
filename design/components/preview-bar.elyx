@@ -1,0 +1,99 @@
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/button.elyx" as buttons
+
+export previewBar = frame {
+  doc: "Only you see this bar. They get the same page without it.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 84px,
+  fill: colors.base.white,
+  children: [words, copy, replay, change],
+
+  words = text {
+    left: 419px,
+    top: 28px,
+    fill: colors.earth.ink,
+    contents: "This is what Willow'll see.",
+    font-size: 18,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.5
+  }
+
+  copy = frame : buttons.button {
+    left: 658px,
+    top: 12px,
+    width: 176px,
+    height: 60px,
+
+    label {
+      contents: "Copy the link",
+      font-size: 20
+    }
+  }
+
+  replay = text : buttons.link {
+    left: 854px,
+    top: 28px,
+    contents: "Replay",
+    font-size: 20
+  }
+
+  change = text : buttons.link {
+    left: 935px,
+    top: 28px,
+    contents: "Change it",
+    font-size: 20
+  }
+}
+
+export phonePreviewBar = frame {
+  left: 0px,
+  top: 200px,
+  width: 390px,
+  height: 112px,
+  fill: colors.base.white,
+  children: [words, copy, replay, change],
+
+  words = text {
+    left: 0px,
+    top: 12px,
+    width: 390px,
+    fill: colors.earth.ink,
+    contents: "This is what Willow'll see.",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.5,
+    align: .center
+  }
+
+  copy = frame : buttons.button {
+    left: 27px,
+    top: 44px,
+    width: 164px,
+    height: 56px,
+
+    label {
+      contents: "Copy the link",
+      font-size: 18
+    }
+  }
+
+  replay = text : buttons.link {
+    left: 211px,
+    top: 59px,
+    contents: "Replay",
+    font-size: 18
+  }
+
+  change = text : buttons.link {
+    left: 286px,
+    top: 59px,
+    contents: "Change it",
+    font-size: 18
+  }
+}

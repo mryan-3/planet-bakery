@@ -1,0 +1,71 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+
+export note = frame {
+  doc: "Sits a little crooked, like it was dropped in.",
+  left: 0px,
+  top: 20px,
+  width: 480px,
+  height: 153px,
+  transform: [0.9998, 0.0174, 0, -0.0174, 0.9998, 0],
+  fill: colors.base.white,
+  corner-radius: 12px,
+  children: [words, by],
+
+  words = text {
+    left: 28px,
+    top: 28px,
+    width: 424px,
+    fill: colors.earth.title,
+    contents: "Happy birthday! Eat Mars first, it's the best one.",
+    font-size: 24,
+    font-family: "Bagel Fat One",
+    line-height: 1.375
+  }
+
+  by = text {
+    left: 28px,
+    top: 99px,
+    fill: colors.earth.ink,
+    contents: "Amani",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.5
+  }
+}
+
+export phoneNote = frame {
+  left: 800px,
+  top: 20px,
+  width: 350px,
+  height: 127px,
+  transform: [0.9998, 0.0174, 0, -0.0174, 0.9998, 0],
+  fill: colors.base.white,
+  corner-radius: 12px,
+  children: [words, by],
+
+  words = text {
+    left: 20px,
+    top: 20px,
+    width: 310px,
+    fill: colors.earth.title,
+    contents: "Happy birthday! Eat Mars first, it's the best one.",
+    font-size: 20,
+    font-family: "Bagel Fat One",
+    line-height: 1.375
+  }
+
+  by = text {
+    left: 20px,
+    top: 83px,
+    fill: colors.earth.ink,
+    contents: "Amani",
+    font-size: 16,
+    font-family: "Hanken Grotesk",
+    font-style: "Bold",
+    line-height: 1.5
+  }
+}

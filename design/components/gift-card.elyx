@@ -1,0 +1,529 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "resources/assets/rides/rover.png" as roverRide
+import "resources/assets/rides/comet.png" as cometRide
+import "resources/assets/rides/parachute.png" as parachuteRide
+
+export giftCard = frame {
+  doc: "Everything on it can be left blank. The lid fills in as you type.",
+  left: 0px,
+  top: 0px,
+  width: 520px,
+  height: 390px,
+  children: [to, by, note, ride],
+
+  to = frame {
+    left: 0px,
+    top: 0px,
+    width: 254px,
+    height: 82px,
+    children: [label, well],
+
+    label = text {
+      left: 0px,
+      top: 0px,
+      fill: colors.earth.ink,
+      contents: "Who's it for?",
+      font-size: 16,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.5
+    }
+
+    well = frame {
+      left: 0px,
+      top: 30px,
+      width: 254px,
+      height: 52px,
+      fill: colors.base.white,
+      corner-radius: 12px,
+      children: value,
+
+      value = text {
+        left: 16px,
+        top: 14px,
+        fill: colors.earth.title,
+        contents: "Willow",
+        font-size: 20,
+        font-family: "Bagel Fat One",
+        line-height: 1.2
+      }
+    }
+  }
+
+  by = frame {
+    left: 266px,
+    top: 0px,
+    width: 254px,
+    height: 82px,
+    children: [label, well],
+
+    label = text {
+      left: 0px,
+      top: 0px,
+      fill: colors.earth.ink,
+      contents: "Who's it from?",
+      font-size: 16,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.5
+    }
+
+    well = frame {
+      left: 0px,
+      top: 30px,
+      width: 254px,
+      height: 52px,
+      fill: colors.base.white,
+      corner-radius: 12px,
+      children: value,
+
+      value = text {
+        left: 16px,
+        top: 14px,
+        fill: colors.earth.title,
+        contents: "Amani",
+        font-size: 20,
+        font-family: "Bagel Fat One",
+        line-height: 1.2
+      }
+    }
+  }
+
+  note = frame {
+    left: 0px,
+    top: 98px,
+    width: 520px,
+    height: 104px,
+    children: [label, well],
+
+    label = text {
+      left: 0px,
+      top: 0px,
+      fill: colors.earth.ink,
+      contents: "A note under the lid",
+      font-size: 16,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.5
+    }
+
+    well = frame {
+      left: 0px,
+      top: 30px,
+      width: 520px,
+      height: 74px,
+      fill: colors.base.white,
+      corner-radius: 12px,
+      children: value,
+
+      value = text {
+        left: 16px,
+        top: 12px,
+        width: 488px,
+        fill: colors.earth.title,
+        contents: "Happy birthday! Eat Mars first, it's the best one.",
+        font-size: 18,
+        font-family: "Hanken Grotesk",
+        font-style: "Medium",
+        line-height: 1.375
+      }
+    }
+  }
+
+  ride = frame {
+    doc: "Pick one of three rides. They watch it arrive.",
+    left: 0px,
+    top: 222px,
+    width: 520px,
+    height: 168px,
+    children: [label, rover, comet, parachute],
+
+    label = text {
+      left: 0px,
+      top: 0px,
+      fill: colors.earth.ink,
+      contents: "How should it get there?",
+      font-size: 16,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.5
+    }
+
+    rover = frame {
+      left: 0px,
+      top: 30px,
+      width: 165px,
+      height: 138px,
+      fill: colors.base.white,
+      border: {color: colors.earth.ink, width: 3px, position: .outside},
+      corner-radius: 12px,
+      children: [picture, name, time],
+
+      picture = frame {
+        left: 4px,
+        top: 8px,
+        width: 157px,
+        height: 72px,
+        fill: {image: {ref: roverRide, sizing: .fit}}
+      }
+
+      name = text {
+        left: 0px,
+        top: 84px,
+        width: 165px,
+        fill: colors.earth.ink,
+        contents: "By rover",
+        font-size: 16,
+        font-family: "Hanken Grotesk",
+        font-style: "Bold",
+        line-height: 1.4,
+        align: .center
+      }
+
+      time = text {
+        left: 0px,
+        top: 109px,
+        width: 165px,
+        fill: colors.earth.ink,
+        contents: "Slow and careful",
+        font-size: 14,
+        font-family: "Hanken Grotesk",
+        font-style: "Medium",
+        line-height: 1.4,
+        align: .center
+      }
+    }
+
+    comet = frame {
+      left: 178px,
+      top: 30px,
+      width: 165px,
+      height: 138px,
+      fill: opacity(colors.base.white, 45%),
+      corner-radius: 12px,
+      children: [picture, name, time],
+
+      picture = frame {
+        left: 4px,
+        top: 8px,
+        width: 157px,
+        height: 72px,
+        fill: {image: {ref: cometRide, sizing: .fit}}
+      }
+
+      name = text {
+        left: 0px,
+        top: 84px,
+        width: 165px,
+        fill: colors.earth.ink,
+        contents: "By comet",
+        font-size: 16,
+        font-family: "Hanken Grotesk",
+        font-style: "Bold",
+        line-height: 1.4,
+        align: .center
+      }
+
+      time = text {
+        left: 0px,
+        top: 109px,
+        width: 165px,
+        fill: colors.earth.ink,
+        contents: "Very, very fast",
+        font-size: 14,
+        font-family: "Hanken Grotesk",
+        font-style: "Medium",
+        line-height: 1.4,
+        align: .center
+      }
+    }
+
+    parachute = frame {
+      left: 355px,
+      top: 30px,
+      width: 165px,
+      height: 138px,
+      fill: opacity(colors.base.white, 45%),
+      corner-radius: 12px,
+      children: [picture, name, time],
+
+      picture = frame {
+        left: 4px,
+        top: 8px,
+        width: 157px,
+        height: 72px,
+        fill: {image: {ref: parachuteRide, sizing: .fit}}
+      }
+
+      name = text {
+        left: 0px,
+        top: 84px,
+        width: 165px,
+        fill: colors.earth.ink,
+        contents: "By parachute",
+        font-size: 16,
+        font-family: "Hanken Grotesk",
+        font-style: "Bold",
+        line-height: 1.4,
+        align: .center
+      }
+
+      time = text {
+        left: 0px,
+        top: 109px,
+        width: 165px,
+        fill: colors.earth.ink,
+        contents: "Lands softly",
+        font-size: 14,
+        font-family: "Hanken Grotesk",
+        font-style: "Medium",
+        line-height: 1.4,
+        align: .center
+      }
+    }
+  }
+}
+
+export phoneGiftCard = frame {
+  left: 1100px,
+  top: 0px,
+  width: 350px,
+  height: 357px,
+  children: [to, by, note, ride],
+
+  to = frame {
+    left: 0px,
+    top: 0px,
+    width: 169px,
+    height: 82px,
+    children: [label, well],
+
+    label = text {
+      left: 0px,
+      top: 0px,
+      fill: colors.earth.ink,
+      contents: "Who's it for?",
+      font-size: 16,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.5
+    }
+
+    well = frame {
+      left: 0px,
+      top: 30px,
+      width: 169px,
+      height: 52px,
+      fill: colors.base.white,
+      corner-radius: 12px,
+      children: value,
+
+      value = text {
+        left: 16px,
+        top: 14px,
+        fill: colors.earth.title,
+        contents: "Willow",
+        font-size: 20,
+        font-family: "Bagel Fat One",
+        line-height: 1.2
+      }
+    }
+  }
+
+  by = frame {
+    left: 181px,
+    top: 0px,
+    width: 169px,
+    height: 82px,
+    children: [label, well],
+
+    label = text {
+      left: 0px,
+      top: 0px,
+      fill: colors.earth.ink,
+      contents: "Who's it from?",
+      font-size: 16,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.5
+    }
+
+    well = frame {
+      left: 0px,
+      top: 30px,
+      width: 169px,
+      height: 52px,
+      fill: colors.base.white,
+      corner-radius: 12px,
+      children: value,
+
+      value = text {
+        left: 16px,
+        top: 14px,
+        fill: colors.earth.title,
+        contents: "Amani",
+        font-size: 20,
+        font-family: "Bagel Fat One",
+        line-height: 1.2
+      }
+    }
+  }
+
+  note = frame {
+    left: 0px,
+    top: 98px,
+    width: 350px,
+    height: 104px,
+    children: [label, well],
+
+    label = text {
+      left: 0px,
+      top: 0px,
+      fill: colors.earth.ink,
+      contents: "A note under the lid",
+      font-size: 16,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.5
+    }
+
+    well = frame {
+      left: 0px,
+      top: 30px,
+      width: 350px,
+      height: 74px,
+      fill: colors.base.white,
+      corner-radius: 12px,
+      children: value,
+
+      value = text {
+        left: 16px,
+        top: 12px,
+        width: 318px,
+        fill: colors.earth.title,
+        contents: "Happy birthday! Eat Mars first, it's the best one.",
+        font-size: 18,
+        font-family: "Hanken Grotesk",
+        font-style: "Medium",
+        line-height: 1.375
+      }
+    }
+  }
+
+  ride = frame {
+    doc: "Pick one of three rides. They watch it arrive.",
+    left: 0px,
+    top: 221px,
+    width: 350px,
+    height: 136px,
+    children: [label, rover, comet, parachute],
+
+    label = text {
+      left: 0px,
+      top: 0px,
+      fill: colors.earth.ink,
+      contents: "How should it get there?",
+      font-size: 16,
+      font-family: "Hanken Grotesk",
+      font-style: "Bold",
+      line-height: 1.5
+    }
+
+    rover = frame {
+      left: 0px,
+      top: 30px,
+      width: 111px,
+      height: 106px,
+      fill: colors.base.white,
+      border: {color: colors.earth.ink, width: 3px, position: .outside},
+      corner-radius: 12px,
+      children: [picture, name],
+
+      picture = frame {
+        left: 4px,
+        top: 8px,
+        width: 103px,
+        height: 64px,
+        fill: {image: {ref: roverRide, sizing: .fit}}
+      }
+
+      name = text {
+        left: 0px,
+        top: 76px,
+        width: 111px,
+        fill: colors.earth.ink,
+        contents: "By rover",
+        font-size: 14,
+        font-family: "Hanken Grotesk",
+        font-style: "Bold",
+        line-height: 1.4,
+        align: .center
+      }
+    }
+
+    comet = frame {
+      left: 120px,
+      top: 30px,
+      width: 111px,
+      height: 106px,
+      fill: opacity(colors.base.white, 45%),
+      corner-radius: 12px,
+      children: [picture, name],
+
+      picture = frame {
+        left: 4px,
+        top: 8px,
+        width: 103px,
+        height: 64px,
+        fill: {image: {ref: cometRide, sizing: .fit}}
+      }
+
+      name = text {
+        left: 0px,
+        top: 76px,
+        width: 111px,
+        fill: colors.earth.ink,
+        contents: "By comet",
+        font-size: 14,
+        font-family: "Hanken Grotesk",
+        font-style: "Bold",
+        line-height: 1.4,
+        align: .center
+      }
+    }
+
+    parachute = frame {
+      left: 239px,
+      top: 30px,
+      width: 111px,
+      height: 106px,
+      fill: opacity(colors.base.white, 45%),
+      corner-radius: 12px,
+      children: [picture, name],
+
+      picture = frame {
+        left: 4px,
+        top: 8px,
+        width: 103px,
+        height: 64px,
+        fill: {image: {ref: parachuteRide, sizing: .fit}}
+      }
+
+      name = text {
+        left: 0px,
+        top: 76px,
+        width: 111px,
+        fill: colors.earth.ink,
+        contents: "By parachute",
+        font-size: 14,
+        font-family: "Hanken Grotesk",
+        font-style: "Bold",
+        line-height: 1.4,
+        align: .center
+      }
+    }
+  }
+}

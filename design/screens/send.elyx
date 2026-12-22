@@ -1,0 +1,88 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/button.elyx" as buttons
+import "components/lid.elyx" as lids
+import "components/gift-card.elyx" as cards
+
+export sendScreen = frame {
+  doc: "The lid is on. Fill in the card and pick how it travels.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.earth.ground,
+  overflow: .clip,
+  children: [bar, title, how, card, copy, preview, back, lid],
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 20px,
+
+    places {
+      display: .none
+    }
+
+    box {
+      contents: "Back to the cakes"
+    }
+  }
+
+  title = text {
+    left: 64px,
+    top: 138px,
+    fill: colors.earth.title,
+    contents: "Send it off",
+    font-size: 84,
+    font-family: "Bagel Fat One",
+    line-height: 1
+  }
+
+  how = text {
+    left: 64px,
+    top: 234px,
+    width: 480px,
+    fill: colors.earth.ink,
+    contents: "Fill in the card, pick a ride, and we'll make a link. The lid stays shut until they open it.",
+    font-size: 22,
+    font-family: "Hanken Grotesk",
+    font-style: "Medium",
+    line-height: 1.5
+  }
+
+  card = frame : cards.giftCard {
+    left: 64px,
+    top: 324px
+  }
+
+  copy = frame : buttons.button {
+    left: 64px,
+    top: 734px,
+    width: 176px,
+    height: 60px,
+
+    label {
+      contents: "Copy the link",
+      font-size: 20
+    }
+  }
+
+  preview = text : buttons.link {
+    left: 260px,
+    top: 750px,
+    contents: "Preview it",
+    font-size: 20
+  }
+
+  back = text : buttons.link {
+    left: 369px,
+    top: 750px,
+    contents: "Take the lid off",
+    font-size: 20
+  }
+
+  lid = frame : lids.lid {
+    left: 650px,
+    top: 272px
+  }
+}

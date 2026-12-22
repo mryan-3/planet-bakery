@@ -18,3 +18,15 @@ export button = frame {
     font-style: "Bold"
   }
 }
+
+export link = text {
+  left: 300px,
+  top: 16px,
+  fill: colors.earth.ink,
+  contents: "Preview it",
+  font-size: 20,
+  font-family: "Hanken Grotesk",
+  font-style: "Bold",
+  line-height: 1.4,
+  underline: .single
+}

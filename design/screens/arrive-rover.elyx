@@ -1,0 +1,48 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/lid.elyx" as lids
+import "components/preview-bar.elyx" as previews
+import "resources/assets/rides/rover.png" as roverRide
+
+export arriveRoverScreen = frame {
+  doc: "The preview, two seconds in. The rover tows the box in, then drives off.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.earth.ground,
+  overflow: .clip,
+  children: [bar, lid, ride, previewBar],
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 20px,
+
+    places {
+      display: .none
+    }
+
+    box {
+      display: .none
+    }
+  }
+
+  lid = frame : lids.lid {
+    left: 651px,
+    top: 230px
+  }
+
+  ride = frame {
+    left: 323px,
+    top: 227px,
+    width: 432px,
+    height: 408px,
+    fill: {image: {ref: roverRide, sizing: .fit}}
+  }
+
+  previewBar = frame : previews.previewBar {
+    left: 0px,
+    top: 816px
+  }
+}

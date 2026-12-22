@@ -6,9 +6,19 @@ import "screens/jupiter.elyx" as jupiterScreenFile
 import "screens/saturn.elyx" as saturnScreenFile
 import "screens/earth-layer.elyx" as earthLayerScreenFile
 import "screens/box.elyx" as boxScreenFile
+import "screens/box-of-five.elyx" as boxOfFiveScreenFile
+import "screens/send.elyx" as sendScreenFile
+import "screens/arrive-rover.elyx" as arriveRoverScreenFile
+import "screens/arrive-comet.elyx" as arriveCometScreenFile
+import "screens/arrive-parachute.elyx" as arriveParachuteScreenFile
+import "screens/gift-shut.elyx" as giftShutScreenFile
+import "screens/gift-open.elyx" as giftOpenScreenFile
 import "screens/phone-table.elyx" as phoneTableScreenFile
 import "screens/phone-earth.elyx" as phoneEarthScreenFile
 import "screens/phone-box.elyx" as phoneBoxScreenFile
+import "screens/phone-send.elyx" as phoneSendScreenFile
+import "screens/phone-arrive.elyx" as phoneArriveScreenFile
+import "screens/phone-gift.elyx" as phoneGiftScreenFile
 
 tableScreen = frame : tableScreenFile.tableScreen {
   left: 0px,
@@ -50,17 +60,67 @@ boxScreen = frame : boxScreenFile.boxScreen {
   top: 2400px
 }
 
-phoneTableScreen = frame : phoneTableScreenFile.phoneTableScreen {
+boxOfFiveScreen = frame : boxOfFiveScreenFile.boxOfFiveScreen {
   left: 3600px,
   top: 2400px
 }
 
+sendScreen = frame : sendScreenFile.sendScreen {
+  left: 0px,
+  top: 3600px
+}
+
+arriveRoverScreen = frame : arriveRoverScreenFile.arriveRoverScreen {
+  left: 1800px,
+  top: 3600px
+}
+
+arriveCometScreen = frame : arriveCometScreenFile.arriveCometScreen {
+  left: 3600px,
+  top: 3600px
+}
+
+arriveParachuteScreen = frame : arriveParachuteScreenFile.arriveParachuteScreen {
+  left: 0px,
+  top: 4800px
+}
+
+giftShutScreen = frame : giftShutScreenFile.giftShutScreen {
+  left: 1800px,
+  top: 4800px
+}
+
+giftOpenScreen = frame : giftOpenScreenFile.giftOpenScreen {
+  left: 3600px,
+  top: 4800px
+}
+
+phoneTableScreen = frame : phoneTableScreenFile.phoneTableScreen {
+  left: 0px,
+  top: 6000px
+}
+
 phoneEarthScreen = frame : phoneEarthScreenFile.phoneEarthScreen {
-  left: 4300px,
-  top: 2400px
+  left: 750px,
+  top: 6000px
 }
 
 phoneBoxScreen = frame : phoneBoxScreenFile.phoneBoxScreen {
-  left: 5000px,
-  top: 2400px
+  left: 1500px,
+  top: 6000px
+}
+
+phoneSendScreen = frame : phoneSendScreenFile.phoneSendScreen {
+  left: 2250px,
+  top: 6000px
+}
+
+phoneArriveScreen = frame : phoneArriveScreenFile.phoneArriveScreen {
+  left: 3000px,
+  top: 6000px
+}
+
+phoneGiftScreen = frame : phoneGiftScreenFile.phoneGiftScreen {
+  left: 3750px,
+  top: 6000px
 }

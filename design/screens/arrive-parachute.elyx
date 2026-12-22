@@ -1,0 +1,49 @@
+use "resources/fonts/BagelFatOne.ttf"
+use "resources/fonts/HankenGrotesk.ttf"
+
+import "tokens/colors.elyx" as colors
+import "components/top-bar.elyx" as bars
+import "components/lid.elyx" as lids
+import "components/preview-bar.elyx" as previews
+import "resources/assets/rides/parachute.png" as parachuteRide
+
+export arriveParachuteScreen = frame {
+  doc: "The box sways down on a parachute, which then blows away.",
+  width: 1440px,
+  height: 900px,
+  fill: colors.earth.ground,
+  overflow: .clip,
+  children: [bar, lid, ride, previewBar],
+
+  bar = frame : bars.topBar {
+    left: 64px,
+    top: 20px,
+
+    places {
+      display: .none
+    }
+
+    box {
+      display: .none
+    }
+  }
+
+  lid = frame : lids.lid {
+    left: 652px,
+    top: 191px,
+    transform: [0.9998, -0.0174, 0, 0.0174, 0.9998, 0]
+  }
+
+  ride = frame {
+    left: 731px,
+    top: -341px,
+    width: 586px,
+    height: 572px,
+    fill: {image: {ref: parachuteRide, sizing: .fit}}
+  }
+
+  previewBar = frame : previews.previewBar {
+    left: 0px,
+    top: 816px
+  }
+}
