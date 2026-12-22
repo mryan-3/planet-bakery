@@ -3,7 +3,7 @@ import type { PlanetId } from "../data/planets"
 const ringIds = ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"] as const
 type BodyId = (typeof ringIds)[number]
 
-type Tag = { kind: "flag"; x: number; y: number } | { kind: "below" | "beside" | "before" }
+type Tag = { kind: "flag"; x: number; y: number } | { kind: "below" | "before" }
 type Pose = { x: number; y: number; w: number; hidden?: boolean; tag?: Tag }
 type Rings = { x: number; y: number; r: Record<BodyId, number> }
 

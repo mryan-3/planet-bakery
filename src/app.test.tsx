@@ -81,7 +81,7 @@ test("a box holds six, and a slice can come out again", async () => {
   render(<App />)
   await visit("#/venus")
   for (let i = 0; i < 6; i++) await press("Add a slice")
-  expect(screen.getByRole("link", { name: "Open your full box" })).toBeTruthy()
+  expect(screen.getByRole("link", { name: "Open your box" })).toBeTruthy()
   await visit("#/box")
   expect(screen.queryByRole("button", { name: "Add Venus" })).toBeNull()
   await press("Take out slice 6, Venus")

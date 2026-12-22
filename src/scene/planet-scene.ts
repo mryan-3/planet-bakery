@@ -1,4 +1,4 @@
-import type { PlanetId } from "../data/planets"
+import { isPlanetId, type PlanetId } from "../data/planets"
 import { flagHeight } from "./table-scene"
 import { heightOf, mapBodies, orderOf, type BodyId, type Pose, type Scene, type Size } from "./types"
 
@@ -85,7 +85,7 @@ const phonePlanet = (planet: PlanetId, { w, h }: Size): Scene => {
   const title = Math.min(128, (w - 40) / emWidth[planet], h * 0.16)
   const words = w < 360 ? 368 : 336
   const room = h - words - 96
-  const nextTop = h - strip - 144
+  const buttonMiddle = h - strip - 104
 
   const pose = (id: BodyId): Pose => {
     const steps = orderOf(id) - rank
@@ -95,9 +95,9 @@ const phonePlanet = (planet: PlanetId, { w, h }: Size): Scene => {
       const x = w < width ? (w - width) * 0.25 + 4 : (w - width) / 2 + width * 0.03
       return { x, y: h - words - width * ratio + (room - width * ratio) * -0.4, w: width }
     }
-    if (steps === 1) {
-      const width = ratio === 1 ? 52 : 84
-      return { x: w - (w < 360 ? 156 : 178), y: nextTop + (68 - width * ratio) / 2, w: width, tag: { kind: "beside" } }
+    if (steps === 1 && isPlanetId(id)) {
+      const [width, peek] = id === "saturn" ? [200, 104] : [140, 84]
+      return { x: w - peek, y: buttonMiddle - (width * ratio) / 2, w: width }
     }
     return { x: cx, y: steps > 0 ? -300 : h + 100, w: 84, hidden: true }
   }

@@ -5,7 +5,6 @@ import { Flag } from "./flag"
 const anchors = {
   flag: "",
   below: "-translate-x-1/2",
-  beside: "-translate-y-1/2",
   before: "-translate-x-full -translate-y-1/2",
 }
 

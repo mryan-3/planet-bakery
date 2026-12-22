@@ -21,7 +21,6 @@ const tagOf = ({ x, y, w, hidden, tag }: Pose, height: number): TagSpot => {
   const seen = tag && !hidden ? 1 : 0
   const kind = tag?.kind ?? null
   if (tag?.kind === "flag") return { x: x + tag.x, y: y + tag.y, seen, kind }
-  if (kind === "beside") return { x: x + w + 8, y: y + height / 2, seen, kind }
   if (kind === "before") return { x: x - 8, y: y + height / 2, seen, kind }
   return { x: x + w / 2, y: y + height + 2, seen, kind }
 }

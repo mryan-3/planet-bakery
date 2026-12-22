@@ -66,32 +66,17 @@ export phoneEarthScreen = frame {
 
   add = frame : buttons.button {
     left: 20px,
-    top: 606px,
+    top: 628px,
     width: 172px
   }
 
   next = frame {
-    doc: "Swipe up, or tap here, to go to the next planet.",
-    left: 212px,
-    top: 598px,
-    width: 158px,
-    height: 76px,
-    layout: {stack: {align-items: .center, item-gap: 8px}},
-    children: [small, name],
-
-    small = frame {
-      width: 84px,
-      height: 76px,
-      fill: {image: {ref: marsCake, sizing: .fit}}
-    }
-
-    name = text {
-      fill: colors.earth.ink,
-      contents: "Mars",
-      font-size: 19,
-      font-family: "Hanken Grotesk",
-      font-style: "Bold"
-    }
+    doc: "The next planet peeks in from the edge. Swipe up, or tap it, to go there.",
+    left: 306px,
+    top: 592px,
+    width: 140px,
+    height: 127px,
+    fill: {image: {ref: marsCake, sizing: .fit}}
   }
 
   hint = text {

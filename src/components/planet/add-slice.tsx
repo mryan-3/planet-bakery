@@ -18,7 +18,7 @@ const AddSlice = ({ planet }: { planet: Planet }) => {
 
   return (
     <>
-      {full ? <Action href="#/box">Open your full box</Action> : <Action onClick={add}>Add a slice</Action>}
+      {full ? <Action href="#/box">Open your box</Action> : <Action onClick={add}>Add a slice</Action>}
       <p role="status" className="sr-only">
         {added && `${planet.name} slice added. ${slices.length} of ${boxLimit} in your box.`}
       </p>
