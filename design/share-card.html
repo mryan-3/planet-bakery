@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Share card, 1200 by 630</title>
+<style>
+  @font-face { font-family: "Bagel Fat One"; src: url("../public/fonts/bagel-fat-one-latin.woff2"); }
+  body { margin: 0; }
+  main { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #12296b; font-family: "Bagel Fat One"; }
+  svg, img, h1, p { position: absolute; margin: 0; }
+  h1 { left: 56px; top: 156px; font-size: 105px; line-height: 0.98; font-weight: 400; letter-spacing: -0.01em; }
+  p { left: 60px; top: 46px; font-size: 40px; line-height: 1; }
+</style>
+<main>
+  <svg width="1200" height="630"></svg>
+  <img src="../public/cakes/neptune.webp" style="left: 408px; top: -62px; width: 236px" />
+  <img src="../public/cakes/saturn.webp" style="left: -70px; top: 452px; width: 400px" />
+  <img src="../public/cakes/mars.webp" style="left: 350px; top: 470px; width: 236px" />
+  <img src="../public/cakes/earth.webp" style="left: 500px; top: 16px; width: 730px" />
+  <p>Planet Bakery</p>
+  <h1>We sliced<br />the Earth</h1>
+</main>
+<script type="module">
+  const rings = [[1130, 128, "#7db6f2"], [960, 116, "#a3d0f7"], [790, 104, "#f9cfc4"], [610, 84, "#ffbda6"], [440, 60, "#ffc93c"]]
+  const scallop = (r, lobes) => {
+    const bump = ((Math.PI * r) / lobes) * 1.08
+    const arcs = Array.from({ length: lobes }, (_, i) => {
+      const angle = (2 * Math.PI * (i + 1)) / lobes
+      return `A${bump} ${bump} 0 0 1 ${r * Math.cos(angle)} ${r * Math.sin(angle)}`
+    })
+    return `M${r} 0${arcs.join("")}Z`
+  }
+  document.querySelector("svg").innerHTML = `<rect width="1200" height="630" fill="#6ea6ee"/><g transform="translate(850 350)">${rings
+    .map(([r, lobes, fill]) => `<path d="${scallop(r, lobes)}" fill="${fill}"/>`)
+    .join("")}</g>`
+</script>
