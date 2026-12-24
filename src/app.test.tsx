@@ -4,7 +4,7 @@ import { createAgent } from "@ui-sdk/react/agent"
 import { beforeEach, expect, test } from "vitest"
 import { App } from "./app"
 import { removeSlice, useBox, writeCard } from "./lib/box-store"
-import { decodeGift } from "./lib/gift-link"
+import { decodeGift, encodeGift } from "./lib/gift-link"
 
 const agent = createAgent()
 
@@ -55,7 +55,7 @@ test("pack three slices, write the card, preview it and send a link that opens t
   expect(screen.getByText("This is what Willow'll see.")).toBeTruthy()
   await user.click(screen.getByRole("button", { name: "Copy the link" }))
   const url = await navigator.clipboard.readText()
-  const code = url.split("#/for/")[1]
+  const code = url.split("/for/")[1]
   expect(decodeGift(code)).toEqual({
     name: "Willow", from: "Amani", note: "Eat Mars first", ride: "comet", slices: ["earth", "mars", "mars"],
   })
@@ -95,6 +95,20 @@ test("a layer page tells its story and leads back to the cake", async () => {
   expect(screen.getByRole("heading", { level: 1, name: "Runny caramel" })).toBeTruthy()
   expect(document.title).toBe("Runny caramel | Planet Bakery")
   expect(screen.getByRole("link", { name: "Back to the cake" }).getAttribute("href")).toBe("#/earth")
+})
+
+test("a gift opens from its own address, and you can leave it and come back", async () => {
+  const address = `/for/${encodeGift({ name: "Willow", from: "", note: "", ride: "rover", slices: ["mars"] })}`
+  window.history.replaceState(null, "", address)
+  render(<App />)
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Willow, you've got cake")
+  await visit("#/earth")
+  expect(window.location.pathname + window.location.hash).toBe("/#/earth")
+  await act(async () => {
+    window.history.replaceState(null, "", address)
+    window.dispatchEvent(new PopStateEvent("popstate"))
+  })
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Willow, you've got cake")
 })
 
 test("broken links and unknown pages land somewhere kind", async () => {

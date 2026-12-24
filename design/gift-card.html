@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Gift card, 1200 by 630. Add ?rover, ?comet or ?parachute</title>
+<style>
+  @font-face { font-family: "Bagel Fat One"; src: url("../public/fonts/bagel-fat-one-latin.woff2"); }
+  body { margin: 0; }
+  main { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #1446b8; font-family: "Bagel Fat One"; }
+  svg, .ride, .box, h1, p { position: absolute; margin: 0; }
+  h1 { left: 56px; top: 212px; font-size: 106px; line-height: 0.98; font-weight: 400; letter-spacing: -0.01em; }
+  p { left: 60px; top: 46px; font-size: 40px; line-height: 1; color: #12296b; }
+  .box { box-sizing: border-box; width: 320px; height: 262px; border-radius: 36px; background: #1446b8; color: #fff; text-align: center; font-size: 44px; padding-top: 22px; }
+  .box img { display: block; width: 152px; margin: 0 auto 8px; }
+  .rover .box { left: 846px; top: 262px; rotate: 3deg; }
+  .rover .ride { left: 500px; top: 180px; width: 380px; }
+  .comet .box { left: 806px; top: 326px; rotate: -7deg; }
+  .comet .ride { left: 520px; top: 4px; width: 580px; }
+  .parachute .box { left: 716px; top: 346px; rotate: -3deg; }
+  .parachute .ride { left: 694px; top: 14px; width: 364px; }
+</style>
+<main>
+  <svg width="1200" height="630"></svg>
+  <img class="ride" />
+  <div class="box"><img src="../public/cakes/sun.webp" />For you</div>
+  <p>Planet Bakery</p>
+  <h1>You've<br />got cake</h1>
+</main>
+<script type="module">
+  import { drawRings } from "./card-rings.js"
+  const ride = location.search.slice(1) || "rover"
+  document.querySelector("main").className = ride
+  document.querySelector(".ride").src = `../public/rides/${ride}.webp`
+  drawRings(document.querySelector("svg"), [880, 420], [[1130, 128, "#ffbda6"], [900, 116, "#ff8f2b"], [700, 104, "#ffae33"], [520, 84, "#ffc93c"]], "#f9cfc4")
+</script>

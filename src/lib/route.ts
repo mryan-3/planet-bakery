@@ -30,12 +30,34 @@ const go = (path: string, { replace = false } = {}) => {
   window.dispatchEvent(new HashChangeEvent("hashchange"))
 }
 
-const subscribe = (notify: () => void) => {
-  window.addEventListener("hashchange", notify)
-  return () => window.removeEventListener("hashchange", notify)
+const giftPath = /^\/for\/[^/]+/
+
+const currentHash = () => {
+  const { hash, pathname } = window.location
+  return hash || (giftPath.test(pathname) ? `#${pathname}` : "")
 }
 
-const useHash = () => useSyncExternalStore(subscribe, () => window.location.hash)
+// Leaving a gift for a # page would otherwise keep the gift's path in the address bar.
+const leaveGift = () => {
+  const { hash, pathname } = window.location
+  if (hash && giftPath.test(pathname)) window.history.replaceState(null, "", `/${hash}`)
+}
+
+const subscribe = (notify: () => void) => {
+  const change = () => {
+    leaveGift()
+    notify()
+  }
+  // Going back to a gift changes the path as well, and that only fires popstate.
+  window.addEventListener("hashchange", change)
+  window.addEventListener("popstate", change)
+  return () => {
+    window.removeEventListener("hashchange", change)
+    window.removeEventListener("popstate", change)
+  }
+}
+
+const useHash = () => useSyncExternalStore(subscribe, currentHash)
 
 export { go, parseRoute, planetPath, useHash }
 export type { Route }

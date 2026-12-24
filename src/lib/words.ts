@@ -1,5 +1,6 @@
 import { planets, type PlanetId } from "../data/planets"
-import { boxLeast, boxLimit } from "./gift-link"
+import { rides } from "../data/rides"
+import { boxLeast, boxLimit, type Gift } from "./gift-link"
 
 const numbers = ["no", "one", "two", "three", "four", "five", "six"]
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
@@ -19,4 +20,8 @@ const listPlanets = (slices: PlanetId[]) => {
   return new Intl.ListFormat("en-GB", { type: "conjunction" }).format(names)
 }
 
-export { boxSummary, listPlanets, sliceCount }
+const giftGreeting = ({ name }: Gift) => (name ? `${name}, you've got cake` : "You've got cake")
+const giftArrival = ({ from, ride }: Gift) =>
+  `${from || "Someone"} packed you a box from Planet Bakery. ${rides[ride].arrival}`
+
+export { boxSummary, giftArrival, giftGreeting, listPlanets, sliceCount }

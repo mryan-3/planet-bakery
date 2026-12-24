@@ -51,8 +51,8 @@ const decodeGift = (code: string): Gift | null => {
   }
 }
 
-const giftUrl = (gift: Gift) =>
-  `${window.location.origin}${window.location.pathname}#/for/${encodeGift(gift)}`
+// A real path, not a # one, so chat apps can ask the server for a preview of this box.
+const giftUrl = (gift: Gift) => `${window.location.origin}/for/${encodeGift(gift)}`
 
 export { boxLeast, boxLimit, decodeGift, encodeGift, giftUrl, nameLimit, noteLimit }
 export type { Gift }

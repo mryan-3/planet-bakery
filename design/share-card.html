@@ -19,16 +19,6 @@
   <h1>We sliced<br />the Earth</h1>
 </main>
 <script type="module">
-  const rings = [[1130, 128, "#7db6f2"], [960, 116, "#a3d0f7"], [790, 104, "#f9cfc4"], [610, 84, "#ffbda6"], [440, 60, "#ffc93c"]]
-  const scallop = (r, lobes) => {
-    const bump = ((Math.PI * r) / lobes) * 1.08
-    const arcs = Array.from({ length: lobes }, (_, i) => {
-      const angle = (2 * Math.PI * (i + 1)) / lobes
-      return `A${bump} ${bump} 0 0 1 ${r * Math.cos(angle)} ${r * Math.sin(angle)}`
-    })
-    return `M${r} 0${arcs.join("")}Z`
-  }
-  document.querySelector("svg").innerHTML = `<rect width="1200" height="630" fill="#6ea6ee"/><g transform="translate(850 350)">${rings
-    .map(([r, lobes, fill]) => `<path d="${scallop(r, lobes)}" fill="${fill}"/>`)
-    .join("")}</g>`
+  import { drawRings } from "./card-rings.js"
+  drawRings(document.querySelector("svg"), [850, 350], [[1130, 128, "#7db6f2"], [960, 116, "#a3d0f7"], [790, 104, "#f9cfc4"], [610, 84, "#ffbda6"], [440, 60, "#ffc93c"]], "#6ea6ee")
 </script>
